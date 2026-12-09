@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雀聖物語 — 香港麻雀 × 日本立直麻將・幻想技能多人對戰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: CLEAN MAIN MENU ==================== -->
+  <section id="screen-home" class="sanctuary-screen">
+    <div class="page-shell">
+      <header class="home-topbar">
+        <div class="profile-chip">
+          <img id="topbar-avatar" src="assets/char_jade.svg" alt="頭像" />
+          <span id="topbar-name" class="profile-chip-name">雀神玩家</span>
+          <button id="btn-edit-name" class="btn btn-sm" style="padding:3px 9px; font-size:11.5px;">✎ 改名</button>
+          <span id="firebase-status-pill" class="pill pill-jade">● 連線就緒</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button id="btn-home-voice" class="btn btn-sm">🗣️ 廣東話：開</button>
+          <button id="btn-home-mute" class="btn btn-sm">🔊 音效：開</button>
+        </div>
+      </header>
+
+      <div class="home-hero-grid">
+        <!-- Left: Selected Fantasy Protagonist Showcase -->
+        <div id="home-hero-card" class="hero-showcase-card" title="點擊進入主角圖鑑切換出戰主角"></div>
+
+        <!-- Right: Title Logo & Clean Sub-Page Navigation Buttons -->
+        <div class="hero-menu-col">
+          <div class="hero-brand-wrap">
+            <div class="hero-kicker">✦ HONG KONG × JAPANESE RIICHI MAHJONG ✦</div>
+            <h1 class="hero-logo-title">雀聖物語</h1>
+            <p style="font-size:14.5px; color:var(--text-muted); line-height:1.6;">
+              香港十三張三翻起糊 × 日本立直麻將雙制對決・9 位幻想主角主被動技能・最多 4 人即時開房
+            </p>
+            <div id="home-active-summary" class="hero-active-summary"></div>
+          </div>
+
+          <nav class="menu-nav-stack">
+            <button id="nav-go-play" class="menu-nav-btn primary">
+              <div class="nav-btn-left">
+                <div class="nav-btn-icon">⚔️</div>
+                <div>
+                  <div class="nav-btn-title">開始對戰 / 開設房間</div>
+                  <div class="nav-btn-sub">單機快速開局・建立 4 人多人房・加入好友房號</div>
+                </div>
+              </div>
+              <span class="nav-btn-arrow">→</span>
+            </button>
+
+            <button id="nav-go-mode" class="menu-nav-btn">
+              <div class="nav-btn-left">
+                <div class="nav-btn-icon">🧭</div>
+                <div>
+                  <div class="nav-btn-title">選擇玩法與規則</div>
+                  <div class="nav-btn-sub">切換香港麻雀／日本立直麻將、技能／標準模式與詳細規則</div>
+                </div>
+              </div>
+              <span class="nav-btn-arrow">→</span>
+            </button>
+
+            <button id="nav-go-characters" class="menu-nav-btn">
+              <div class="nav-btn-left">
+                <div class="nav-btn-icon">✨</div>
+                <div>
+                  <div class="nav-btn-title">選擇出戰主角（9 位幻想角色）</div>
+                  <div class="nav-btn-sub">檢視全新主動技能（二選一摸牌／隨機換牌）與被動光環</div>
+                </div>
+              </div>
+              <span class="nav-btn-arrow">→</span>
+            </button>
+
+            <button id="nav-open-guide" class="menu-nav-btn">
+              <div class="nav-btn-left">
+                <div class="nav-btn-icon">📜</div>
+                <div>
+                  <div class="nav-btn-title">番數、役種與技能手冊</div>
+                  <div class="nav-btn-sub">查閱香港麻雀番數表、日本麻雀役種表與全主角技能詳解</div>
+                </div>
+              </div>
+              <span class="nav-btn-arrow">→</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: MODE & RULES SUB-PAGE ==================== -->
+  <section id="screen-mode" class="sanctuary-screen hidden">
+    <div class="page-shell">
+      <header class="subpage-header">
+        <button class="btn btn-sm btn-back-home">← 返回主選單</button>
+        <h2 class="subpage-title">🧭 玩法與規則設定</h2>
+        <button id="btn-mode-to-play" class="btn btn-sm btn-gold">確認並前往對戰 →</button>
+      </header>
+
+      <!-- Step 1: HK vs JP Mahjong -->
+      <div class="panel-card">
+        <div style="font-family:var(--font-serif); font-size:18px; color:var(--gold-bright); margin-bottom:14px;">① 選擇麻雀制式</div>
+        <div class="ruleset-grid">
+          <button type="button" id="rule-btn-hk" class="choice-hero-card active">
+            <div class="choice-hero-head">
+              <span class="choice-hero-name">🇭🇰 香港麻雀（港式十三張）</span>
+              <span class="pill pill-gold">經典 3 翻起糊</span>
+            </div>
+            <div class="choice-hero-desc">
+              正宗 144 張含花牌玩法，預設 3 翻起糊、支援平糊／對對糊／混一色／清一色／七對子／十三么／八仙過海，以及立直加番！
+            </div>
+            <div class="choice-feature-list">
+              <span class="pill">144 張含四季四君子</span>
+              <span class="pill">3 翻起糊</span>
+              <span class="pill">起始 1,000 分</span>
+            </div>
+          </button>
+
+          <button type="button" id="rule-btn-jp" class="choice-hero-card">
+            <div class="choice-hero-head">
+              <span class="choice-hero-name">🇯🇵 日本麻雀（立直麻將）</span>
+              <span class="pill pill-cyan">NEW・赤寶牌＋裡寶牌</span>
+            </div>
+            <div class="choice-hero-desc">
+              正統 136 張立直麻將！設王牌寶牌指示牌、三張赤寶牌、裡寶牌、立直供託棒、振聽規則與 1 飜役種縛り，滿貫跳滿倍滿役滿超刺激！
+            </div>
+            <div class="choice-feature-list">
+              <span class="pill pill-cyan">136 張＋14 張王牌</span>
+              <span class="pill pill-crimson">赤五萬／筒／索</span>
+              <span class="pill">起始 25,000 點</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Skill Mode vs Classic -->
+      <div class="panel-card">
+        <div style="font-family:var(--font-serif); font-size:18px; color:var(--gold-bright); margin-bottom:14px;">② 選擇對戰模式</div>
+        <div class="ruleset-grid">
+          <button type="button" id="mode-btn-skill" class="choice-hero-card active">
+            <div class="choice-hero-head">
+              <span class="choice-hero-name">⚡ 幻想技能模式</span>
+              <span class="pill pill-arcane">推薦玩法</span>
+            </div>
+            <div class="choice-hero-desc">
+              發動 9 位幻想主角專屬主被動技能：摸牌二選一（限 5 次）、牌池隨機換牌（限 3 次）、全場食糊＋1翻光環、立直銃牌透視及起手神牌！
+            </div>
+          </button>
+
+          <button type="button" id="mode-btn-classic" class="choice-hero-card">
+            <div class="choice-hero-head">
+              <span class="choice-hero-name">🀄 標準競技模式</span>
+              <span class="pill">純粹實力</span>
+            </div>
+            <div class="choice-hero-desc">
+              關閉所有主角主被動技能，純以正統香港麻雀或日本立直麻將實力較量（仍保留喜愛的角色立繪出戰）。
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Fine-tuned Rule Options -->
+      <div class="panel-card">
+        <div style="font-family:var(--font-serif); font-size:18px; color:var(--gold-bright); margin-bottom:14px;">③ 細項規則微調</div>
+        <div id="hk-options-row" class="rules-options-bar">
+          <div>
+            <label class="form-label" for="select-min-fan">起糊番數（香港麻雀）</label>
+            <select id="select-min-fan" class="select-input">
+              <option value="3" selected>3 翻起糊 (標準)</option>
+              <option value="1">1 翻起糊 (輕鬆)</option>
+              <option value="0">0 翻雞糊</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="select-max-fan">封頂上限（香港麻雀）</label>
+            <select id="select-max-fan" class="select-input">
+              <option value="8">8 翻滿糊</option>
+              <option value="10" selected>10 翻爆棚</option>
+              <option value="13">13 翻例牌</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="select-flowers">花牌開關（香港麻雀）</label>
+            <select id="select-flowers" class="select-input">
+              <option value="true" selected>開啟花牌 (144 張)</option>
+              <option value="false">關閉花牌 (136 張)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="jp-options-row" class="rules-options-bar hidden">
+          <div>
+            <label class="form-label" for="select-red-fives">赤寶牌設定（日本麻雀）</label>
+            <select id="select-red-fives" class="select-input">
+              <option value="true" selected>開啟赤寶牌（赤五萬／筒／索各1）</option>
+              <option value="false">關閉赤寶牌</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">役種起和條件</label>
+            <div class="text-input" style="opacity:0.85;">1 飜縛り（需至少 1 項正式役種）</div>
+          </div>
+          <div>
+            <label class="form-label">起始點數與振聽</label>
+            <div class="text-input" style="opacity:0.85;">25,000 點｜含裡寶牌＆振聽</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: FANTASY CHARACTERS SUB-PAGE ==================== -->
+  <section id="screen-characters" class="sanctuary-screen hidden">
+    <div class="page-shell">
+      <header class="subpage-header">
+        <button class="btn btn-sm btn-back-home">← 返回主選單</button>
+        <h2 class="subpage-title">✨ 幻想主角圖鑑（9 位主角）</h2>
+        <button id="btn-char-to-play" class="btn btn-sm btn-gold">以此主角前往對戰 →</button>
+      </header>
+
+      <div class="char-page-layout">
+        <div class="panel-card">
+          <div class="filter-tabs" id="char-filter-tabs">
+            <button class="filter-tab active" data-filter="all">全部主角 (9)</button>
+            <button class="filter-tab" data-filter="active">🔮 主動技能 (2)</button>
+            <button class="filter-tab" data-filter="passive">⚡ 被動技能與光環 (7)</button>
+          </div>
+          <div id="char-gallery-grid" class="char-grid-9"></div>
+        </div>
+
+        <div id="char-spotlight-panel" class="panel-card char-spotlight"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 4: PLAY & MULTIPLAYER ROOMS SUB-PAGE ==================== -->
+  <section id="screen-play" class="sanctuary-screen hidden">
+    <div class="page-shell">
+      <header class="subpage-header">
+        <button class="btn btn-sm btn-back-home">← 返回主選單</button>
+        <h2 class="subpage-title">⚔️ 開始對戰 / 多人開房</h2>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-play-edit-mode" class="btn btn-sm">🧭 更改規則</button>
+          <button id="btn-play-edit-char" class="btn btn-sm">✨ 更改主角</button>
+        </div>
+      </header>
+
+      <!-- Current Loadout Summary Banner -->
+      <div id="play-loadout-banner" class="panel-card" style="padding:14px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;"></div>
+
+      <div class="play-grid">
+        <!-- Left Card: Solo & Create Room -->
+        <div class="panel-card" style="display:flex; flex-direction:column; gap:14px;">
+          <div style="font-family:var(--font-serif); font-size:19px; color:var(--gold-bright);">🏠 建立對局</div>
+          <div class="form-group" style="margin-bottom:4px;">
+            <label class="form-label" for="input-player-name">玩家暱稱</label>
+            <input id="input-player-name" class="text-input" type="text" maxlength="12" placeholder="輸入你的雀壇大名..." />
+          </div>
+          <button id="btn-create-room" class="btn btn-gold" style="padding:14px 20px; font-size:15.5px;">🏠 建立多人房間（最多 4 人連線）</button>
+          <button id="btn-start-solo" class="btn btn-emerald" style="padding:14px 20px; font-size:15.5px;">🤖 單機快速對戰（立即對戰 3 位 AI 主角）</button>
+          <p style="font-size:12.5px; color:var(--text-muted); line-height:1.55;">
+            建立多人房後會獲得專屬房號與邀請連結，朋友可即時加入同枱切磋；未滿 4 人的座位亦可一鍵由電腦 AI 補上。
+          </p>
+        </div>
+
+        <!-- Right Card: Join by Code & Open Rooms -->
+        <div class="panel-card" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font-family:var(--font-serif); font-size:19px; color:var(--gold-bright);">🔗 加入好友房間</div>
+          <div class="join-row">
+            <input id="input-room-code" class="text-input" type="text" maxlength="8" placeholder="輸入房號，例如 HK8821" style="text-transform:uppercase; letter-spacing: 2px; font-weight: 800;" />
+            <button id="btn-join-room" class="btn btn-gold" style="white-space:nowrap;">加入房間</button>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px;">
+            <span class="form-label" style="margin:0;">🌐 公開等待中房間</span>
+            <button id="btn-refresh-rooms" class="btn btn-sm">↻ 刷新列表</button>
+          </div>
+          <div id="open-rooms-list" class="open-rooms-list">
+            <div style="font-size:12.5px; color:var(--text-muted); padding:8px 0;">點擊「刷新列表」查看正在等待牌友的房間。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 5: MULTIPLAYER ROOM LOBBY ==================== -->
+  <section id="screen-lobby" class="sanctuary-screen hidden">
+    <div class="page-shell">
+      <div class="panel-card" style="display:flex; flex-direction:column; gap:18px;">
+        <div class="lobby-header">
+          <div>
+            <h2 style="font-family:var(--font-serif); font-size:24px; color:var(--gold-bright);">🀄 多人麻雀房・準備室</h2>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">分享房號或邀請連結給朋友（最多 4 人同枱），空位可自動由電腦 AI 補齊。</p>
+          </div>
+          <div class="room-code-display">
+            <span style="font-size:12px; color:var(--text-muted);">房號</span>
+            <span id="lobby-room-code" class="room-code-text">HK0000</span>
+            <button id="btn-copy-code" class="btn btn-sm btn-gold">複製房號</button>
+            <button id="btn-copy-link" class="btn btn-sm">複製邀請連結</button>
+          </div>
+        </div>
+
+        <div id="lobby-settings-bar" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; border-radius:12px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1);"></div>
+
+        <div id="lobby-seats-grid" class="seats-grid"></div>
+
+        <div>
+          <div class="form-label" style="margin-bottom:8px;">✨ 即時切換你的出戰主角（左右滑動瀏覽 9 位主角）</div>
+          <div id="lobby-char-picker" class="lobby-char-strip"></div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+          <button id="btn-leave-lobby" class="btn">← 離開房間</button>
+          <div id="lobby-start-wrap" style="display:flex; align-items:center; gap:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 6: 3D LUXURY MAHJONG TABLE ==================== -->
+  <section id="screen-game" class="screen-game hidden">
+    <header class="game-hud">
+      <div class="hud-left">
+        <span id="hud-room-badge" class="pill pill-gold">單機模式</span>
+        <span id="hud-ruleset-badge" class="pill pill-cyan">🇭🇰 香港麻雀</span>
+        <span id="hud-mode-badge" class="pill pill-jade">⚡ 技能模式</span>
+        <span id="hud-rule-badge" class="pill">3翻起糊・10翻封頂</span>
+        <span id="hud-aura-badge" class="pill pill-gold hidden">✨ 聖詠光環：全場食糊 +1翻</span>
+      </div>
+      <div class="hud-right">
+        <button id="btn-game-guide" class="btn btn-sm">📜 役種番數表</button>
+        <button id="btn-game-voice" class="btn btn-sm">🗣️ 廣東話：開</button>
+        <button id="btn-game-mute" class="btn btn-sm">🔊 音效：開</button>
+        <button id="btn-game-leave" class="btn btn-sm">退出牌局</button>
+      </div>
+    </header>
+
+    <main class="table-stage">
+      <div class="table-felt">
+        <div id="seat-top" class="seat-top"></div>
+        <div id="seat-left" class="seat-left"></div>
+
+        <div class="table-center">
+          <div id="river-top" class="river-top"></div>
+          <div id="river-left" class="river-left"></div>
+          <div id="center-compass" class="center-compass"></div>
+          <div id="river-right" class="river-right"></div>
+          <div id="river-bottom" class="river-bottom"></div>
+        </div>
+
+        <div id="seat-right" class="seat-right"></div>
+
+        <div id="seat-bottom" class="seat-bottom">
+          <div id="info-floating-bar" class="info-floating-bar"></div>
+          <div id="action-dock" class="action-dock hidden"></div>
+          <div id="my-status-strip" class="my-status-strip"></div>
+          <div id="my-hand-rack" class="my-hand-rack"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== SKILL PICK-2 OVERLAY (月詠玲) ==================== -->
+  <div id="skill-pick-overlay" class="skill-pick-overlay hidden"></div>
+
+  <!-- ==================== SKILL TOASTS & CALLOUT OVERLAY ==================== -->
+  <div id="skill-toast-stack" class="skill-toast-stack"></div>
+  <div id="callout-layer"></div>
+
+  <!-- ==================== MODAL: ROUND RESULT ==================== -->
+  <div id="modal-result" class="modal-backdrop hidden">
+    <div id="modal-result-card" class="modal-card"></div>
+  </div>
+
+  <!-- ==================== MODAL: DUAL-TAB FAN / YAKU & SKILL GUIDE ==================== -->
+  <div id="modal-guide" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="result-header">
+        <div>
+          <h2 class="result-banner-title" style="font-size:23px;">📜 番數、役種與主角技能手冊</h2>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:3px;">支援香港麻雀（3翻起糊）與日本立直麻將（1飜役種＋寶牌／赤寶牌）</p>
+        </div>
+        <button id="btn-close-guide" class="btn btn-sm">✕ 關閉</button>
+      </div>
+      <div class="filter-tabs" id="guide-tabs" style="margin-top:14px;">
+        <button class="filter-tab active" data-tab="skills">✨ 9 位主角技能</button>
+        <button class="filter-tab" data-tab="hk">🇭🇰 香港麻雀番數表</button>
+        <button class="filter-tab" data-tab="jp">🇯🇵 日本麻雀役種表</button>
+      </div>
+      <div id="guide-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL NOTICE BAR ==================== -->
+  <div id="notice-bar" class="notice-bar hidden"></div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <!-- Game Scripts -->
+  <script src="js/constants.js"></script>
+  <script src="js/tiles-svg.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

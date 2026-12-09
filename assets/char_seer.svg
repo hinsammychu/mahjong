@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-seer" cx="50%" cy="34%" r="74%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="52%" stop-color="#13163d"/>
+      <stop offset="100%" stop-color="#050516"/>
+    </radialGradient>
+    <radialGradient id="aura-seer" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.65"/>
+      <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#13163d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair-seer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="48%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="hairHi-seer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#7dd3fc" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="72%" stop-color="#7dd3fc" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="skin-seer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff5ee"/>
+      <stop offset="68%" stop-color="#f5d1be"/>
+      <stop offset="100%" stop-color="#d0a18c"/>
+    </linearGradient>
+    <linearGradient id="sclera-seer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="32%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="iris-seer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="48%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="outfit-seer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3730a3"/>
+      <stop offset="52%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#090922"/>
+    </linearGradient>
+    <linearGradient id="gold-seer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <filter id="gl-seer" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft-seer" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <clipPath id="frame-seer"><rect width="512" height="512" rx="38"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-seer)">
+    <rect width="512" height="512" fill="url(#bg-seer)"/>
+    <!-- Volumetric Atmospheric Lighting -->
+    <circle cx="256" cy="212" r="220" fill="url(#aura-seer)"/>
+    <ellipse cx="256" cy="500" rx="260" ry="120" fill="#38bdf8" opacity="0.22" filter="url(#soft-seer)"/>
+    <!-- Fantasy Magic Circle & Backdrop -->
+    
+          <path d="M336 58 A132 132 0 1 0 376 308 A106 106 0 1 1 336 58 Z" fill="#fef08a" opacity="0.28" filter="url(#gl-seer)"/>
+          <g stroke="#7dd3fc" fill="none" opacity="0.34">
+            <circle cx="256" cy="212" r="192" stroke-width="1.8" stroke-dasharray="14 8"/>
+            <circle cx="256" cy="212" r="160" stroke-width="1.4"/>
+          </g>
+
+    <!-- Flowing Back Hair -->
+    
+    <path d="M126 178 C84 260 66 376 92 512 L420 512 C446 376 428 260 386 178 C362 96 150 96 126 178 Z" fill="url(#hair-seer)"/>
+    <path d="M104 282 C74 348 70 432 88 512 L134 512 C122 430 124 352 142 290 Z" fill="url(#hair-seer)" opacity="0.85"/>
+    <path d="M408 282 C438 348 442 432 424 512 L378 512 C390 430 388 352 370 290 Z" fill="url(#hair-seer)" opacity="0.85"/>
+
+    <!-- Shoulders & Fantasy Attire -->
+    <path d="M58 512 C74 398 142 350 212 338 L300 338 C370 350 438 398 454 512 Z" fill="url(#outfit-seer)"/>
+    
+          <path d="M140 378 Q256 454 372 378" fill="none" stroke="#fef08a" stroke-width="3.6"/>
+          <path d="M210 338 L220 390 Q256 410 292 390 L302 338 Z" fill="#0f172a" stroke="#7dd3fc" stroke-width="2.8"/>
+          <path d="M262 404 A16 16 0 1 0 262 438 A12 12 0 1 1 262 404 Z" fill="#fef08a" filter="url(#gl-seer)"/>
+
+    <!-- Neck & Cast Chin Shadow -->
+    <path d="M231 300 L229 360 Q256 376 283 360 L281 300 Z" fill="url(#skin-seer)"/>
+    <path d="M226 306 Q256 338 286 306 L286 322 Q256 350 226 322 Z" fill="#d0a18c" opacity="0.58"/>
+
+    <!-- Ears -->
+    <path d="M174 226 C158 218 158 256 176 262 Z" fill="#f5d1be"/>
+    <path d="M338 226 C354 218 354 256 336 262 Z" fill="#f5d1be"/>
+
+    <!-- Anime Face & Soft Cheek Contours -->
+    <path d="M176 176 C176 116 336 116 336 176 C336 224 328 262 312 288 C295 314 274 326 256 329 C238 326 217 314 200 288 C184 262 176 224 176 176 Z" fill="url(#skin-seer)"/>
+    <ellipse cx="204" cy="264" rx="22" ry="10" fill="#a78bfa" opacity="0.24" filter="url(#soft-seer)"/>
+    <ellipse cx="308" cy="264" rx="22" ry="10" fill="#a78bfa" opacity="0.24" filter="url(#soft-seer)"/>
+    <!-- Forehead Bangs Ambient Shadow -->
+    <path d="M176 176 Q256 196 336 176 L336 144 Q256 130 176 144 Z" fill="#d0a18c" opacity="0.26"/>
+
+    <!-- Detailed Anime Eyes -->
+    
+        <g id="eyes-seer">
+          <!-- Delicate Arched Eyebrows -->
+          <path d="M192 197 Q215 188 237 195" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+          <path d="M320 197 Q297 188 275 195" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+          <!-- Eyelid Creases -->
+          <path d="M195 206 Q216 198 235 207" fill="none" stroke="#d0a18c" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+          <path d="M317 206 Q296 198 277 207" fill="none" stroke="#d0a18c" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+          <!-- Left Eye -->
+          <path d="M193 223 Q215 204 238 222 Q217 241 193 223 Z" fill="url(#sclera-seer)"/>
+          <clipPath id="ecL-seer"><path d="M193 223 Q215 204 238 222 Q217 241 193 223 Z"/></clipPath>
+          <g clip-path="url(#ecL-seer)">
+            <ellipse cx="217" cy="225" rx="13.5" ry="15.5" fill="url(#iris-seer)"/>
+            <ellipse cx="217" cy="215" rx="15" ry="10" fill="#0b0718" opacity="0.54"/>
+            <ellipse cx="217" cy="225" rx="6.2" ry="7.2" fill="#090514"/>
+            <path d="M206 232 Q217 241 228 232" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" opacity="0.92"/>
+            <circle cx="211" cy="218" r="4.4" fill="#ffffff"/>
+            <circle cx="224" cy="229" r="2.2" fill="#ffffff" opacity="0.9"/>
+            <circle cx="217" cy="234" r="1.6" fill="#fef08a" opacity="0.9"/>
+          </g>
+          <!-- Winged Upper Eyelash Left -->
+          <path d="M185 219 Q214 200 240 222 Q215 209 189 224 Z" fill="#111827"/>
+          <path d="M186 218 L178 211" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M199 237 Q217 241 232 236" fill="none" stroke="#5b3a3a" stroke-width="1.5" opacity="0.6"/>
+          <!-- Right Eye -->
+          <path d="M319 223 Q297 204 274 222 Q295 241 319 223 Z" fill="url(#sclera-seer)"/>
+          <clipPath id="ecR-seer"><path d="M319 223 Q297 204 274 222 Q295 241 319 223 Z"/></clipPath>
+          <g clip-path="url(#ecR-seer)">
+            <ellipse cx="295" cy="225" rx="13.5" ry="15.5" fill="url(#iris-seer)"/>
+            <ellipse cx="295" cy="215" rx="15" ry="10" fill="#0b0718" opacity="0.54"/>
+            <ellipse cx="295" cy="225" rx="6.2" ry="7.2" fill="#090514"/>
+            <path d="M284 232 Q295 241 306 232" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" opacity="0.92"/>
+            <circle cx="289" cy="218" r="4.4" fill="#ffffff"/>
+            <circle cx="302" cy="229" r="2.2" fill="#ffffff" opacity="0.9"/>
+            <circle cx="295" cy="234" r="1.6" fill="#fef08a" opacity="0.9"/>
+          </g>
+          <!-- Winged Upper Eyelash Right -->
+          <path d="M327 219 Q298 200 272 222 Q297 209 323 224 Z" fill="#111827"/>
+          <path d="M326 218 L334 211" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M313 237 Q295 241 280 236" fill="none" stroke="#5b3a3a" stroke-width="1.5" opacity="0.6"/>
+        </g>
+    
+          <path d="M254 252 Q256 258 259 255" fill="none" stroke="#d0a18c" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="256" cy="256" rx="2.5" ry="1.4" fill="#ffffff" opacity="0.45"/>
+          <path d="M239 286 Q256 296 273 285" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M245 289 Q256 295 267 289" fill="#e11d48" opacity="0.34"/>
+          <ellipse cx="256" cy="291" rx="5.5" ry="1.6" fill="#ffffff" opacity="0.55"/>
+        
+    
+
+    <!-- Layered Front Bangs, Side Framing Locks & Glossy Hair Ribbon Highlight -->
+    
+    <path d="M150 226 C140 126 190 80 256 80 C322 80 372 126 362 226 C352 174 334 146 308 138 C298 164 288 184 274 196 C276 168 272 146 258 136 C248 164 236 186 222 198 C224 170 218 150 206 142 C182 154 164 180 150 226 Z" fill="url(#hair-seer)"/>
+    <!-- Sweeping Side Framing Locks -->
+    <path d="M154 184 C132 252 138 332 168 398 C158 332 162 262 178 202 Z" fill="url(#hair-seer)"/>
+    <path d="M358 184 C380 252 374 332 344 398 C354 332 350 262 334 202 Z" fill="url(#hair-seer)"/>
+    <!-- Anime Glossy Halo Highlight -->
+    <path d="M174 142 Q256 110 338 142" fill="none" stroke="url(#hairHi-seer)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M196 156 Q256 134 316 156" fill="none" stroke="url(#hairHi-seer)" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+    <path d="M242 84 A24 24 0 1 0 270 84 A18 18 0 1 1 242 84 Z" fill="#fef08a" filter="url(#gl-seer)"/>
+
+    <!-- Floating Fantasy Prop / Emblem -->
+    
+          <g transform="translate(336, 316) rotate(-10)" filter="url(#gl-seer)">
+            <rect width="54" height="76" rx="8" fill="#312e81" stroke="#7dd3fc" stroke-width="2.5"/>
+            <text x="27" y="48" text-anchor="middle" font-family="serif" font-weight="900" font-size="28" fill="#fef08a">★</text>
+          </g>
+          <g transform="translate(390, 330) rotate(12)" filter="url(#gl-seer)">
+            <rect width="54" height="76" rx="8" fill="#1e3a8a" stroke="#fef08a" stroke-width="2.5"/>
+            <text x="27" y="48" text-anchor="middle" font-family="serif" font-weight="900" font-size="28" fill="#7dd3fc">☽</text>
+          </g>
+
+    <!-- Ambient Stardust -->
+    <circle cx="68" cy="92" r="5" fill="#fef08a" opacity="0.82" filter="url(#gl-seer)"/>
+    <circle cx="442" cy="108" r="4.5" fill="#fef08a" opacity="0.82" filter="url(#gl-seer)"/>
+    <circle cx="96" cy="336" r="4" fill="#fef08a" opacity="0.82" filter="url(#gl-seer)"/>
+    <circle cx="424" cy="304" r="3.8" fill="#fef08a" opacity="0.82" filter="url(#gl-seer)"/>
+    <circle cx="138" cy="62" r="3" fill="#fef08a" opacity="0.82" filter="url(#gl-seer)"/>
+    <circle cx="384" cy="68" r="3.2" fill="#fef08a" opacity="0.82" filter="url(#gl-seer)"/>
+    <circle cx="56" cy="212" r="3" fill="#fef08a" opacity="0.82" filter="url(#gl-seer)"/>
+    <circle cx="456" cy="206" r="3.5" fill="#fef08a" opacity="0.82" filter="url(#gl-seer)"/>
+
+    <!-- Vignette Rim & Ornate Fantasy Card Frame -->
+    <rect width="512" height="512" rx="38" fill="none" stroke="url(#gold-seer)" stroke-width="5" opacity="0.82"/>
+    <rect x="12" y="12" width="488" height="488" rx="30" fill="none" stroke="#fef08a" stroke-width="1.4" opacity="0.38"/>
+    <path d="M24 62 L24 24 L62 24 M450 24 L488 24 L488 62 M24 450 L24 488 L62 488 M450 488 L488 488 L488 450" fill="none" stroke="#fef08a" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+</svg>
