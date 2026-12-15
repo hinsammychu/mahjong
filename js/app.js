@@ -24,6 +24,9 @@
     lastShownBannerSeq: 0,
     lastShownSkillSeq: 0,
     lastDiscardSeq: 0,
+    lastRevealedRoundKey: null,
+    winRevealActive: false,
+    winRevealTimers: [],
     noticeTimer: null,
     publicState: null,
     privateHand: null
@@ -55,6 +58,7 @@
       if (el) el.classList.toggle('hidden', s !== name);
     });
     if (name !== 'game') {
+      clearWinRevealOverlay();
       $('skill-toast-stack').innerHTML = '';
       $('callout-layer').innerHTML = '';
       $('skill-pick-overlay').classList.add('hidden');
@@ -233,6 +237,8 @@
       ui.lastShownBannerSeq = 0;
       ui.lastShownSkillSeq = 0;
       ui.lastDiscardSeq = 0;
+      ui.lastRevealedRoundKey = null;
+      clearWinRevealOverlay();
       net.startStoryGame(ui.playerName, ui.selectedCharId, stage.id, getConfiguredSettings());
     };
   }
@@ -680,31 +686,350 @@
     return seen;
   }
 
-  function showCalloutBanner(ev) {
+  function clearWinRevealOverlay() {
+    for (const tid of ui.winRevealTimers) clearTimeout(tid);
+    ui.winRevealTimers = [];
+    ui.winRevealActive = false;
+    const ov = $('win-reveal-overlay');
+    if (ov) {
+      ov.classList.add('hidden');
+      ov.className = 'win-reveal-overlay hidden';
+      ov.innerHTML = '';
+    }
+  }
+
+  function getWinEffectTier(winner, resType, ruleset) {
+    const isJP = ruleset === 'jp';
+    const isTsumo = resType === 'tsumo';
+    const fan = Number(winner && winner.fan) || 0;
+    const rawFan = Number(winner && winner.rawFan) || fan;
+    const isYakuman = !!(winner && winner.isYakuman);
+    const items = (winner && winner.items) || [];
+    const isEightFlowers = items.some((it) => it.name && it.name.includes('八仙過海'));
+
+    if (isJP) {
+      if (isYakuman || fan >= 13 || rawFan >= 13) {
+        return {
+          tier: 4,
+          kicker: '✦ 役満降臨・天界神域 ✦',
+          headline: isYakuman ? '役滿！！' : '累計役滿！！',
+          rankLabel: isYakuman ? '役滿・YAKUMAN' : `累計役滿・${fan} 飜`,
+          particleCount: 64,
+          colors: ['#fef08a', '#facc15', '#38bdf8', '#f472b6', '#ffffff'],
+          duration: 4200
+        };
+      }
+      if (fan >= 8) {
+        const isSanbai = fan >= 11;
+        return {
+          tier: 3,
+          kicker: '⚡ 紫電一閃・超凡大役 ⚡',
+          headline: isSanbai ? '三倍滿！' : '倍滿！',
+          rankLabel: isSanbai ? `三倍滿・${fan} 飜` : `倍滿・${fan} 飜`,
+          particleCount: 44,
+          colors: ['#e879f9', '#c084fc', '#facc15', '#f472b6', '#ffffff'],
+          duration: 3900
+        };
+      }
+      if (fan >= 5) {
+        const isHane = fan >= 6;
+        return {
+          tier: 2,
+          kicker: '🔥 烈焰滿貫・一擊必殺 🔥',
+          headline: isHane ? '跳滿！' : '滿貫！',
+          rankLabel: isHane ? `跳滿・${fan} 飜` : `滿貫・${fan} 飜`,
+          particleCount: 30,
+          colors: ['#fb923c', '#facc15', '#ef4444', '#fef08a'],
+          duration: 3500
+        };
+      }
+      return {
+        tier: 1,
+        kicker: '✨ 和了成立・勝負已分 ✨',
+        headline: isTsumo ? 'ツモ・自摸！' : 'ロン・榮和！',
+        rankLabel: `${fan} 飜・和了`,
+        particleCount: 18,
+        colors: ['#34d399', '#fde047', '#a7f3d0'],
+        duration: 3200
+      };
+    }
+
+    // Hong Kong Mahjong tiers
+    if (isYakuman || isEightFlowers || fan >= 10 || rawFan >= 10) {
+      return {
+        tier: 4,
+        kicker: '✦ 至尊例牌・神域降臨 ✦',
+        headline: isEightFlowers ? '八仙過海！！' : '例牌爆棚！！',
+        rankLabel: `${fan} 翻・至尊例牌`,
+        particleCount: 64,
+        colors: ['#fef08a', '#facc15', '#38bdf8', '#f472b6', '#ffffff'],
+        duration: 4200
+      };
+    }
+    if (fan >= 8) {
+      return {
+        tier: 3,
+        kicker: '⚡ 滿糊爆棚・雷霆萬鈞 ⚡',
+        headline: '滿糊爆棚！',
+        rankLabel: `${fan} 翻・滿糊`,
+        particleCount: 44,
+        colors: ['#c084fc', '#facc15', '#ec4899', '#fef08a'],
+        duration: 3900
+      };
+    }
+    if (fan >= 5) {
+      return {
+        tier: 2,
+        kicker: '🔥 熾炎大牌・氣勢如虹 🔥',
+        headline: isTsumo ? '大牌自摸！' : '大牌食糊！',
+        rankLabel: `${fan} 翻・大牌`,
+        particleCount: 30,
+        colors: ['#fb923c', '#facc15', '#ef4444', '#fef08a'],
+        duration: 3500
+      };
+    }
+    return {
+      tier: 1,
+      kicker: '✨ 翡翠吉兆・順風和牌 ✨',
+      headline: isTsumo ? '自摸食糊！' : '食糊！',
+      rankLabel: `${fan} 翻・食糊`,
+      particleCount: 18,
+      colors: ['#34d399', '#fde047', '#a7f3d0'],
+      duration: 3200
+    };
+  }
+
+  function buildWinParticlesHTML(count, colors, tier) {
+    const parts = [];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 160 + Math.random() * (220 + tier * 70);
+      const tx = Math.round(Math.cos(angle) * dist);
+      const ty = Math.round(Math.sin(angle) * dist);
+      const sz = Math.round(6 + Math.random() * (4 + tier * 2));
+      const dur = (1.15 + Math.random() * 1.1).toFixed(2);
+      const delay = (Math.random() * 0.48).toFixed(2);
+      const rot = Math.round((Math.random() - 0.5) * 540);
+      const col = colors[i % colors.length];
+      const isPetal = tier >= 3 && i % 3 === 0;
+      parts.push(
+        `<span class="win-spark ${isPetal ? 'petal' : ''}" style="--x:50%;--y:48%;--tx:${tx}px;--ty:${ty}px;--sz:${sz}px;--dur:${dur}s;--delay:${delay}s;--rot:${rot}deg;--col:${col};"></span>`
+      );
+    }
+    return parts.join('');
+  }
+
+  function playWinRevealCinematic(ps, onComplete) {
+    const res = ps && ps.roundResult;
+    if (!res || !res.winners || res.winners.length === 0) {
+      if (onComplete) onComplete();
+      return;
+    }
+
+    clearWinRevealOverlay();
+    ui.winRevealActive = true;
+
+    const ruleset = res.ruleset || (ps.settings && ps.settings.ruleset) || 'hk';
+    const isJP = ruleset === 'jp';
+    const showRed = isJP && (!ps.settings || ps.settings.redFives !== false);
+    const unit = isJP ? '飜' : '翻';
+
+    // Pick highest-fan winner as lead showcase
+    const lead = res.winners.reduce((best, w) => ((w.fan || 0) > (best.fan || 0) ? w : best), res.winners[0]);
+    const ch = HKMJ.getCharacter(lead.characterId);
+    const tierInfo = getWinEffectTier(lead, res.type, ruleset);
+
+    // Prepare hand copy excluding winningTile for dramatic separate slam
+    const handCopy = (lead.hand || []).slice();
+    const winIdx = handCopy.indexOf(lead.winningTile);
+    if (winIdx !== -1) handCopy.splice(winIdx, 1);
+
+    const flipStart = 0.24;
+    const flipStep = 0.048;
+    const flipTilesHtml = handCopy
+      .map((t, idx) => {
+        const delay = (flipStart + idx * flipStep).toFixed(3);
+        return `
+          <div class="reveal-tile-3d">
+            <div class="reveal-tile-flipper" style="--flip-delay:${delay}s;">
+              <div class="reveal-face-front">${HKMJ.renderTileHTML(t, { size: 'md', showRedFive: showRed })}</div>
+              <div class="reveal-face-back">${HKMJ.renderTileHTML('', { back: true, size: 'md' })}</div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    const slamDelaySec = flipStart + handCopy.length * flipStep + 0.16;
+    const winBadge = res.type === 'tsumo' ? '自摸' : isJP ? '榮和' : '食糊';
+    const winningTileHtml = lead.winningTile
+      ? `
+        <div class="reveal-winning-slot" style="--slam-delay:${slamDelaySec.toFixed(3)}s;">
+          <div class="win-impact-ring"></div>
+          ${HKMJ.renderTileHTML(lead.winningTile, {
+            size: 'lg',
+            showRedFive: showRed,
+            className: 'tile-latest-discard',
+            badge: winBadge,
+            badgeClass: 'badge-danger'
+          })}
+        </div>
+      `
+      : '';
+
+    const meldsHtml =
+      (lead.melds || []).length > 0
+        ? `<div class="reveal-melds-divider">${lead.melds.map((m) => renderMeldHTML(m, 'sm', showRed)).join('')}</div>`
+        : '';
+
+    const flowersHtml =
+      !isJP && (lead.flowers || []).length > 0
+        ? `<div class="reveal-melds-divider">${lead.flowers.map((f) => HKMJ.renderTileHTML(f, { size: 'xs' })).join('')}</div>`
+        : '';
+
+    const yakuStart = slamDelaySec + 0.22;
+    const yakuHtml = (lead.items || [])
+      .slice(0, 8)
+      .map((it, idx) => {
+        const d = (yakuStart + idx * 0.07).toFixed(3);
+        return `<span class="reveal-yaku-chip ${it.isDora ? 'dora' : ''}" style="--chip-delay:${d}s;">${escapeHtml(it.name)} +${it.fan}${unit}</span>`;
+      })
+      .join('');
+
+    const multiNote = res.winners.length > 1 ? `（一炮多響・共 ${res.winners.length} 家勝出）` : '';
+    const subText =
+      res.type === 'tsumo'
+        ? `${lead.name}（${ch.title}・${ch.name}）自摸勝出！`
+        : `${lead.name}（${ch.title}・${ch.name}）${isJP ? '榮和' : '食糊'} ${res.loserName || ''}${multiNote}`;
+
+    const overlay = $('win-reveal-overlay');
+    overlay.className = `win-reveal-overlay win-tier-${tierInfo.tier}`;
+    overlay.innerHTML = `
+      <div class="win-vfx-flash"></div>
+      <div class="win-vfx-rays"></div>
+      ${tierInfo.tier >= 3 ? '<div class="win-vfx-ring"></div>' : ''}
+      ${tierInfo.tier >= 4 ? '<div class="win-vfx-ring ring-inner"></div>' : ''}
+      <div class="win-shockwave"></div>
+      ${tierInfo.tier >= 3 ? '<div class="win-shockwave wave-2"></div>' : ''}
+      ${tierInfo.tier >= 2 ? '<div class="win-slash-beam"></div>' : ''}
+      <div class="win-particles">${buildWinParticlesHTML(tierInfo.particleCount, tierInfo.colors, tierInfo.tier)}</div>
+
+      <div class="win-reveal-stage">
+        <div class="win-reveal-header">
+          <div class="win-reveal-hero">
+            <div class="win-reveal-portrait-wrap" style="--char-accent:${ch.accent};">
+              <img src="${ch.avatar}" alt="${escapeHtml(ch.name)}" />
+            </div>
+            <div>
+              <div class="win-tier-kicker">${escapeHtml(tierInfo.kicker)}</div>
+              <div class="win-reveal-headline">${escapeHtml(tierInfo.headline)}</div>
+              <div class="win-reveal-sub">${escapeHtml(subText)}</div>
+            </div>
+          </div>
+
+          <div class="win-fan-badge-box">
+            <div class="win-fan-big">${lead.fan} ${unit}</div>
+            <div class="win-fan-rank">${escapeHtml(tierInfo.rankLabel)}</div>
+          </div>
+        </div>
+
+        <div class="win-reveal-hand-tray">
+          ${flipTilesHtml}
+          ${winningTileHtml}
+          ${meldsHtml}
+          ${flowersHtml}
+        </div>
+
+        <div class="win-reveal-yaku-bar">${yakuHtml}</div>
+
+        <div class="win-reveal-footer">
+          <span>🀄 開牌演出中・點擊任意處立即進入結算</span>
+          <button type="button" id="btn-skip-win-reveal" class="btn btn-sm btn-gold">查看詳細結算 →</button>
+        </div>
+      </div>
+    `;
+
+    // Synchronized tiered win audio + sequential tile-flip clicks + winning tile slam!
+    HKMJ.audio.playWinFanfare(tierInfo.tier);
+
+    for (let i = 0; i < handCopy.length; i += 2) {
+      const ms = Math.round((flipStart + i * flipStep) * 1000);
+      ui.winRevealTimers.push(setTimeout(() => HKMJ.audio.playTileFlip(i), ms));
+    }
+    if (lead.winningTile) {
+      ui.winRevealTimers.push(
+        setTimeout(() => HKMJ.audio.playTileSlam(tierInfo.tier), Math.round((slamDelaySec + 0.1) * 1000))
+      );
+    }
+
+    let finished = false;
+    const finishReveal = () => {
+      if (finished) return;
+      finished = true;
+      clearWinRevealOverlay();
+      if (onComplete) onComplete();
+    };
+
+    overlay.onclick = finishReveal;
+    const skipBtn = $('btn-skip-win-reveal');
+    if (skipBtn) {
+      skipBtn.onclick = (e) => {
+        e.stopPropagation();
+        finishReveal();
+      };
+    }
+
+    const totalMs = Math.max(tierInfo.duration, Math.round((yakuStart + Math.min((lead.items || []).length, 6) * 0.07 + 1.55) * 1000));
+    ui.winRevealTimers.push(setTimeout(finishReveal, totalMs));
+  }
+
+  function showCalloutBanner(ev, ruleset = 'hk') {
     if (!ev || !ev.text) return;
-    const layer = $('callout-layer');
-    layer.innerHTML = `<div class="callout-banner">${escapeHtml(ev.text)}</div>`;
+    const isJP = ruleset === 'jp';
     const type = ev.type;
+
+    // Play authentic ruleset voice (HK Cantonese Tone 3 or Japanese)
     if (type === 'hu' || type === 'tsumo') {
-      HKMJ.audio.playWinFanfare();
-      HKMJ.audio.speakCantonese(type === 'tsumo' ? '自摸食糊' : '食糊');
+      const voiceKey = type === 'tsumo' ? 'tsumo' : 'hu';
+      HKMJ.audio.playVoiceCall(voiceKey, ruleset);
+      // Note: tiered win fanfare + full-screen 開牌 cinematic handles win spectacle;
+      // only show quick banner here if roundResult is not triggering the cinematic.
+      if (ui.publicState && ui.publicState.roundResult && (ui.publicState.roundResult.winners || []).length > 0) {
+        return;
+      }
+      HKMJ.audio.playWinFanfare(1);
     } else if (type === 'riichi') {
+      const isDouble = ev.text.includes('雙立直');
       HKMJ.audio.playCall('riichi');
-      HKMJ.audio.speakCantonese('立直');
+      HKMJ.audio.playVoiceCall(isDouble ? 'double_riichi' : 'riichi', ruleset);
     } else if (type === 'skill') {
       HKMJ.audio.playCall('skill');
     } else if (type === 'pong') {
       HKMJ.audio.playCall('pong');
-      HKMJ.audio.speakCantonese('碰');
+      HKMJ.audio.playVoiceCall('pong', ruleset);
     } else if (type === 'kong') {
       HKMJ.audio.playCall('kong');
-      HKMJ.audio.speakCantonese('槓');
+      HKMJ.audio.playVoiceCall('kong', ruleset);
     } else if (type === 'chow') {
       HKMJ.audio.playCall('chow');
-      HKMJ.audio.speakCantonese('上');
+      HKMJ.audio.playVoiceCall('chow', ruleset);
     } else if (type === 'flower') {
       HKMJ.audio.playCall('flower');
+      if (!isJP) HKMJ.audio.playVoiceCall('flower', 'hk');
     }
+
+    const jpSubMap = {
+      chow: 'チー',
+      pong: 'ポン',
+      kong: 'カン',
+      riichi: ev.text.includes('雙立直') ? 'ダブルリーチ' : 'リーチ',
+      hu: 'ロン',
+      tsumo: 'ツモ'
+    };
+    const subLabel = isJP && jpSubMap[type] ? `<div style="font-size:15px; letter-spacing:3px; color:#fef08a; opacity:0.92; margin-top:2px;">${jpSubMap[type]}</div>` : '';
+
+    const layer = $('callout-layer');
+    layer.innerHTML = `<div class="callout-banner" style="text-align:center;">${escapeHtml(ev.text)}${subLabel}</div>`;
     setTimeout(() => {
       if (layer.firstChild) layer.innerHTML = '';
     }, 950);
@@ -1517,7 +1842,10 @@
           <h2 class="result-banner-title">${title}</h2>
           <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">${escapeHtml(sub)}</p>
         </div>
-        <span class="pill pill-gold">${res.dealerRetained ? '莊家連莊' : '莊家輪轉'}</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          ${(res.winners || []).length > 0 ? '<button id="btn-replay-reveal" class="btn btn-sm">🎬 重播開牌動畫</button>' : ''}
+          <span class="pill pill-gold">${res.dealerRetained ? '莊家連莊' : '莊家輪轉'}</span>
+        </div>
       </div>
       ${jpDoraStrip}
       ${winnersHtml}
@@ -1530,6 +1858,20 @@
         ${nextBtnHtml}
       </div>
     `;
+
+    const replayBtn = $('btn-replay-reveal');
+    if (replayBtn) {
+      replayBtn.onclick = () => {
+        modal.classList.add('hidden');
+        const ruleset = res.ruleset || ps.settings.ruleset || 'hk';
+        HKMJ.audio.playVoiceCall(res.type === 'tsumo' ? 'tsumo' : 'hu', ruleset);
+        playWinRevealCinematic(ps, () => {
+          if (ui.publicState && ui.publicState.phase === 'round_end') {
+            renderResultModal(ui.publicState);
+          }
+        });
+      };
+    }
 
     $('btn-result-leave').onclick = () => {
       modal.classList.add('hidden');
@@ -1600,8 +1942,10 @@
 
     if (ps.bannerEvent && ps.bannerEvent.seq > ui.lastShownBannerSeq) {
       ui.lastShownBannerSeq = ps.bannerEvent.seq;
-      showCalloutBanner(ps.bannerEvent);
+      showCalloutBanner(ps.bannerEvent, ps.settings.ruleset);
     }
+
+    updateAudioButtons();
 
     for (const sk of ps.skillEvents || []) {
       if (sk.seq > ui.lastShownSkillSeq) {
@@ -1627,11 +1971,26 @@
     renderSkillDrawChoiceOverlay(ps, ph);
 
     if (ps.phase === 'match_end' && ps.matchResult) {
+      clearWinRevealOverlay();
       renderMatchEndModal(ps);
     } else if (ps.phase === 'round_end' && ps.roundResult) {
       $('modal-match-end').classList.add('hidden');
-      renderResultModal(ps);
+      const res = ps.roundResult;
+      const roundKey = `${ps.roundNumber}_${res.type}_${(res.winners || []).map((w) => w.seat).join('-')}`;
+      const hasWinners = (res.winners || []).length > 0;
+      if (hasWinners && ui.lastRevealedRoundKey !== roundKey) {
+        ui.lastRevealedRoundKey = roundKey;
+        $('modal-result').classList.add('hidden');
+        playWinRevealCinematic(ps, () => {
+          if (ui.publicState && ui.publicState.phase === 'round_end') {
+            renderResultModal(ui.publicState);
+          }
+        });
+      } else if (!ui.winRevealActive) {
+        renderResultModal(ps);
+      }
     } else {
+      clearWinRevealOverlay();
       $('modal-result').classList.add('hidden');
       $('modal-match-end').classList.add('hidden');
     }
@@ -1686,11 +2045,18 @@
 
   function updateAudioButtons() {
     const mText = HKMJ.audio.muted ? '🔇 音效：關' : '🔊 音效：開';
-    const vText = HKMJ.audio.voiceEnabled ? '🗣️ 廣東話：開' : '🔇 廣東話：關';
+    const activeRuleset =
+      ui.screen === 'game' && ui.publicState && ui.publicState.settings
+        ? ui.publicState.settings.ruleset
+        : ui.selectedRuleset;
+    const langTag = activeRuleset === 'jp' ? '日語語音' : '廣東話';
+    const homeVText = HKMJ.audio.voiceEnabled ? '🗣️ 語音：開' : '🔇 語音：關';
+    const gameVText = HKMJ.audio.voiceEnabled ? `🗣️ ${langTag}：開` : `🔇 ${langTag}：關`;
     $('btn-home-mute').textContent = mText;
     $('btn-game-mute').textContent = mText;
-    $('btn-home-voice').textContent = vText;
-    $('btn-game-voice').textContent = vText;
+    $('btn-home-voice').textContent = homeVText;
+    $('btn-home-voice').title = '香港麻雀使用廣東話（第三聲「上」「糊」），日本麻雀使用日語喊牌';
+    $('btn-game-voice').textContent = gameVText;
   }
 
   // ==================== BOOTSTRAP ====================
@@ -1797,6 +2163,8 @@
       ui.lastShownBannerSeq = 0;
       ui.lastShownSkillSeq = 0;
       ui.lastDiscardSeq = 0;
+      ui.lastRevealedRoundKey = null;
+      clearWinRevealOverlay();
       net.startOfflineGame(ui.playerName, ui.selectedCharId, getConfiguredSettings());
     };
 
@@ -1809,6 +2177,8 @@
         ui.lastShownBannerSeq = 0;
         ui.lastShownSkillSeq = 0;
         ui.lastDiscardSeq = 0;
+        ui.lastRevealedRoundKey = null;
+        clearWinRevealOverlay();
         const code = await net.createRoom(ui.playerName, ui.selectedCharId, getConfiguredSettings());
         showNotice(`房間 ${code} 建立成功！快分享房號給朋友吧！`);
       } catch (err) {
@@ -1850,12 +2220,17 @@
 
     $('btn-game-leave').onclick = () => {
       if (confirm('確定要離開目前牌局並返回主選單嗎？')) {
+        clearWinRevealOverlay();
         $('modal-result').classList.add('hidden');
         $('skill-pick-overlay').classList.add('hidden');
         net.leaveRoom();
         showScreen('home');
       }
     };
+
+    // Expose win reveal helpers for inspection / replay
+    HKMJ.getWinEffectTier = getWinEffectTier;
+    HKMJ.playWinRevealCinematic = playWinRevealCinematic;
 
     // Enter/Space shortcut to discard selected tile
     root.addEventListener('keydown', (e) => {

@@ -937,7 +937,8 @@ input, button, select {
   flex-shrink: 0;
   z-index: 30;
 }
-.hud-left, .hud-right { display: flex; align-items: center; gap: 8px; }
+.hud-left, .hud-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.hud-right .btn, .hud-left .pill { white-space: nowrap; }
 
 .table-stage {
   flex: 1;
@@ -1335,4 +1336,518 @@ input, button, select {
   .table-felt { grid-template-columns: 120px 1fr 120px; grid-template-rows: 78px 1fr 136px; }
   .action-dock { bottom: 140px; right: 12px; }
   .info-floating-bar { bottom: 142px; left: 12px; }
+}
+
+
+/* ==================== TIERED WIN VFX & 3D 開牌 ANIMATION ==================== */
+.win-reveal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 45%, rgba(8, 36, 30, 0.92), rgba(2, 8, 12, 0.96));
+  backdrop-filter: blur(8px);
+  animation: winOverlayFadeIn 0.28s ease-out forwards;
+}
+
+.win-reveal-overlay.win-tier-1 {
+  --vfx-primary: #34d399;
+  --vfx-secondary: #fde047;
+  --vfx-glow: rgba(52, 211, 153, 0.48);
+  --vfx-bg: radial-gradient(circle at 50% 45%, rgba(6, 78, 59, 0.88), rgba(2, 12, 14, 0.96));
+}
+.win-reveal-overlay.win-tier-2 {
+  --vfx-primary: #fb923c;
+  --vfx-secondary: #fde047;
+  --vfx-glow: rgba(249, 115, 22, 0.58);
+  --vfx-bg: radial-gradient(circle at 50% 45%, rgba(124, 24, 18, 0.9), rgba(10, 6, 12, 0.97));
+}
+.win-reveal-overlay.win-tier-3 {
+  --vfx-primary: #c084fc;
+  --vfx-secondary: #facc15;
+  --vfx-glow: rgba(168, 85, 247, 0.68);
+  --vfx-bg: radial-gradient(circle at 50% 45%, rgba(76, 20, 122, 0.92), rgba(7, 4, 18, 0.98));
+}
+.win-reveal-overlay.win-tier-4 {
+  --vfx-primary: #facc15;
+  --vfx-secondary: #38bdf8;
+  --vfx-glow: rgba(250, 204, 21, 0.85);
+  --vfx-bg: radial-gradient(circle at 50% 45%, rgba(92, 42, 10, 0.92), rgba(18, 5, 34, 0.96) 55%, rgba(2, 4, 12, 0.99));
+}
+.win-reveal-overlay.win-tier-1,
+.win-reveal-overlay.win-tier-2,
+.win-reveal-overlay.win-tier-3,
+.win-reveal-overlay.win-tier-4 {
+  background: var(--vfx-bg);
+}
+
+/* White-gold flash intro on big wins */
+.win-vfx-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.92), rgba(254, 240, 138, 0.5) 45%, transparent 80%);
+}
+.win-tier-2 .win-vfx-flash { animation: winFlashBang 0.55s ease-out forwards; }
+.win-tier-3 .win-vfx-flash { animation: winFlashBang 0.72s ease-out forwards; }
+.win-tier-4 .win-vfx-flash {
+  background: radial-gradient(circle at 50% 50%, #ffffff, rgba(250, 204, 21, 0.75) 35%, rgba(236, 72, 153, 0.4) 68%, transparent 88%);
+  animation: winFlashBang 0.95s ease-out forwards;
+}
+
+/* Rotating celestial rays */
+.win-vfx-rays {
+  position: absolute;
+  width: 150vmax;
+  height: 150vmax;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.28;
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--vfx-primary) 0deg 6deg,
+    transparent 6deg 22deg
+  );
+  animation: winRaysSpin 18s linear infinite;
+}
+.win-tier-3 .win-vfx-rays { opacity: 0.38; animation-duration: 13s; }
+.win-tier-4 .win-vfx-rays {
+  opacity: 0.5;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(250, 204, 21, 0.95) 0deg 5deg,
+    transparent 5deg 14deg,
+    rgba(56, 189, 248, 0.85) 14deg 18deg,
+    transparent 18deg 28deg,
+    rgba(244, 114, 182, 0.85) 28deg 32deg,
+    transparent 32deg 42deg
+  );
+  animation-duration: 10s;
+}
+
+/* Arcane magic ring for Tier 3 & 4 */
+.win-vfx-ring {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  border: 2px dashed var(--vfx-secondary);
+  box-shadow: 0 0 60px var(--vfx-glow), inset 0 0 50px var(--vfx-glow);
+  opacity: 0;
+  pointer-events: none;
+}
+.win-tier-3 .win-vfx-ring {
+  opacity: 0.45;
+  animation: winRingRotate 12s linear infinite;
+}
+.win-tier-4 .win-vfx-ring {
+  width: 680px;
+  height: 680px;
+  border-width: 3px;
+  opacity: 0.72;
+  animation: winRingRotate 8s linear infinite;
+}
+.win-vfx-ring.ring-inner {
+  width: 440px;
+  height: 440px;
+  border-style: double;
+  border-width: 4px;
+  border-color: var(--vfx-primary);
+  animation-direction: reverse;
+  animation-duration: 11s;
+}
+
+/* Expanding shockwave rings */
+.win-shockwave {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid var(--vfx-secondary);
+  box-shadow: 0 0 36px var(--vfx-glow);
+  pointer-events: none;
+  opacity: 0;
+  animation: winShockwaveOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.win-shockwave.wave-2 {
+  border-color: var(--vfx-primary);
+  animation-delay: 0.22s;
+}
+
+/* Anime horizontal slash beam (Tier 2+) */
+.win-slash-beam {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 4px;
+  top: 46%;
+  background: linear-gradient(90deg, transparent, var(--vfx-secondary), #ffffff, var(--vfx-primary), transparent);
+  box-shadow: 0 0 26px var(--vfx-secondary), 0 0 55px var(--vfx-primary);
+  pointer-events: none;
+  opacity: 0;
+  animation: winSlashSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+/* Floating sparks / petals */
+.win-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.win-spark {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--sz, 8px);
+  height: var(--sz, 8px);
+  border-radius: 50%;
+  background: var(--col, #fde047);
+  box-shadow: 0 0 12px var(--col, #fde047);
+  opacity: 0;
+  animation: winSparkFly var(--dur, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) forwards;
+}
+.win-spark.petal {
+  border-radius: 80% 0 80% 0;
+  width: calc(var(--sz, 10px) * 1.4);
+  height: calc(var(--sz, 10px) * 0.85);
+}
+
+/* Center cinematic stage */
+.win-reveal-stage {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 960px;
+  padding: 26px 30px 22px;
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(8, 28, 26, 0.88) 0%, rgba(5, 13, 18, 0.94) 100%);
+  border: 2px solid var(--vfx-secondary);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.84), 0 0 56px var(--vfx-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.win-tier-2 .win-reveal-stage { animation: winStagePop 0.42s cubic-bezier(0.2, 0.9, 0.25, 1), winShakeMed 0.48s ease-out 0.1s; }
+.win-tier-3 .win-reveal-stage { animation: winStagePop 0.42s cubic-bezier(0.2, 0.9, 0.25, 1), winShakeHeavy 0.56s ease-out 0.1s; }
+.win-tier-4 .win-reveal-stage {
+  border: 2.5px solid #fef08a;
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.9), 0 0 70px rgba(250, 204, 21, 0.72), 0 0 120px rgba(236, 72, 153, 0.45);
+  animation: winStagePop 0.45s cubic-bezier(0.2, 0.9, 0.25, 1), winShakeEpic 0.65s ease-out 0.1s;
+}
+
+.win-reveal-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.win-reveal-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: winHeroSlide 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.win-reveal-portrait-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid var(--char-accent, var(--vfx-secondary));
+  box-shadow: 0 0 28px var(--vfx-glow), 0 10px 24px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+.win-reveal-portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.win-tier-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--vfx-secondary);
+  color: var(--vfx-secondary);
+  margin-bottom: 4px;
+}
+.win-reveal-headline {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 3px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--vfx-secondary) 55%, var(--vfx-primary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 16px var(--vfx-glow));
+}
+.win-tier-4 .win-reveal-headline {
+  font-size: 46px;
+  background: linear-gradient(90deg, #fef08a, #f472b6, #38bdf8, #fde047, #ffffff);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: winRainbowText 2.2s linear infinite;
+}
+.win-reveal-sub {
+  font-size: 13.5px;
+  color: #e2e8f0;
+  margin-top: 3px;
+  font-weight: 700;
+}
+
+.win-fan-badge-box {
+  text-align: right;
+  padding: 12px 22px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1.5px solid var(--vfx-secondary);
+  box-shadow: 0 0 26px var(--vfx-glow);
+  animation: winFanPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+.win-fan-big {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fef08a;
+  text-shadow: 0 0 22px var(--vfx-glow);
+}
+.win-fan-rank {
+  margin-top: 5px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--vfx-primary);
+  letter-spacing: 1px;
+}
+
+/* 3D 開牌 (Tile-Reveal) Tray */
+.win-reveal-hand-tray {
+  width: 100%;
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 60%, rgba(16, 78, 60, 0.72), rgba(4, 20, 17, 0.88));
+  border: 1.5px solid rgba(250, 204, 21, 0.38);
+  box-shadow: inset 0 4px 24px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  perspective: 900px;
+}
+
+.reveal-tile-3d {
+  perspective: 750px;
+  display: inline-block;
+}
+.reveal-tile-flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(180deg) translateY(8px);
+  animation: tileRevealFlip 0.42s cubic-bezier(0.2, 0.88, 0.26, 1.08) var(--flip-delay, 0.25s) forwards;
+}
+.reveal-face-front {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg);
+}
+.reveal-face-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+.reveal-winning-slot {
+  position: relative;
+  margin-left: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: winTileSlam 0.48s cubic-bezier(0.18, 0.92, 0.28, 1.15) var(--slam-delay, 1.05s) forwards;
+}
+.win-impact-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 14px;
+  border: 3px solid var(--vfx-secondary);
+  box-shadow: 0 0 28px var(--vfx-secondary);
+  opacity: 0;
+  pointer-events: none;
+  animation: winImpactPulse 0.75s ease-out calc(var(--slam-delay, 1.05s) + 0.12s) forwards;
+}
+
+.reveal-melds-divider {
+  margin-left: 10px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+  opacity: 0;
+  animation: popUp 0.35s ease-out 0.65s forwards;
+}
+
+/* Cascading yaku tags */
+.win-reveal-yaku-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.reveal-yaku-chip {
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #fef08a;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  animation: yakuChipIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-delay, 1.25s) forwards;
+}
+.reveal-yaku-chip.dora {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: rgba(248, 113, 113, 0.75);
+  color: #fecaca;
+}
+
+.win-reveal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 6px;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Subtle stagger on modal-result tiles too */
+.modal-tile-pop {
+  opacity: 0;
+  animation: popUp 0.28s ease-out var(--pop-delay, 0s) forwards;
+}
+
+@keyframes winOverlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes winFlashBang {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+@keyframes winRaysSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes winRingRotate {
+  from { transform: rotate(0deg) scale(0.92); }
+  50% { transform: rotate(180deg) scale(1.03); }
+  to { transform: rotate(360deg) scale(0.92); }
+}
+@keyframes winShockwaveOut {
+  0% { opacity: 0.95; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(7.5); }
+}
+@keyframes winSlashSweep {
+  0% { opacity: 0; transform: scaleX(0.05) scaleY(3); }
+  25% { opacity: 1; transform: scaleX(1.05) scaleY(1.8); }
+  100% { opacity: 0; transform: scaleX(1.15) scaleY(0.15); }
+}
+@keyframes winSparkFly {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx, 100px), var(--ty, -120px)) scale(1.15) rotate(var(--rot, 240deg)); }
+}
+@keyframes winStagePop {
+  0% { opacity: 0; transform: scale(0.84) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes winHeroSlide {
+  0% { opacity: 0; transform: translateX(-36px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes winFanPop {
+  0% { opacity: 0; transform: scale(0.55) rotate(-5deg); }
+  65% { opacity: 1; transform: scale(1.1) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes tileRevealFlip {
+  0% { transform: rotateY(180deg) translateY(10px) scale(0.94); }
+  65% { transform: rotateY(-10deg) translateY(-6px) scale(1.04); }
+  100% { transform: rotateY(0deg) translateY(0) scale(1); }
+}
+@keyframes winTileSlam {
+  0% { opacity: 0; transform: translateY(-68px) scale(1.65) rotate(-8deg); }
+  58% { opacity: 1; transform: translateY(4px) scale(0.92) rotate(2deg); }
+  80% { opacity: 1; transform: translateY(-3px) scale(1.05) rotate(0deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes winImpactPulse {
+  0% { opacity: 0.95; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(1.85); }
+}
+@keyframes yakuChipIn {
+  0% { opacity: 0; transform: translateY(12px) scale(0.85); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes winRainbowText {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 240% 50%; }
+}
+@keyframes winShakeMed {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-3px, 2px); }
+  80% { transform: translate(3px, -2px); }
+}
+@keyframes winShakeHeavy {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-9px, 5px); }
+  30% { transform: translate(9px, -6px); }
+  45% { transform: translate(-7px, -4px); }
+  60% { transform: translate(6px, 5px); }
+  75% { transform: translate(-4px, 2px); }
+}
+@keyframes winShakeEpic {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  12% { transform: translate(-12px, 7px) rotate(-0.8deg); }
+  25% { transform: translate(12px, -8px) rotate(0.8deg); }
+  38% { transform: translate(-10px, -6px) rotate(-0.5deg); }
+  52% { transform: translate(9px, 6px) rotate(0.5deg); }
+  68% { transform: translate(-6px, 4px) rotate(-0.2deg); }
+  84% { transform: translate(4px, -2px) rotate(0deg); }
+}
+
+@media (max-width: 760px) {
+  .win-reveal-stage { padding: 18px 16px; }
+  .win-reveal-headline { font-size: 28px; }
+  .win-tier-4 .win-reveal-headline { font-size: 32px; }
+  .win-fan-big { font-size: 28px; }
+  .win-reveal-portrait-wrap { width: 72px; height: 72px; }
 }

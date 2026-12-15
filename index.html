@@ -22,7 +22,7 @@
           <span id="firebase-status-pill" class="pill pill-jade">● 連線就緒</span>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <button id="btn-home-voice" class="btn btn-sm">🗣️ 廣東話：開</button>
+          <button id="btn-home-voice" class="btn btn-sm">🗣️ 語音：開</button>
           <button id="btn-home-mute" class="btn btn-sm">🔊 音效：開</button>
         </div>
       </header>
@@ -372,7 +372,7 @@
       </div>
       <div class="hud-right">
         <button id="btn-game-guide" class="btn btn-sm">📜 役種番數表</button>
-        <button id="btn-game-voice" class="btn btn-sm">🗣️ 廣東話：開</button>
+        <button id="btn-game-voice" class="btn btn-sm">🗣️ 語音：開</button>
         <button id="btn-game-mute" class="btn btn-sm">🔊 音效：開</button>
         <button id="btn-game-leave" class="btn btn-sm">退出牌局</button>
       </div>
@@ -419,6 +419,9 @@
   <div id="modal-match-end" class="modal-backdrop hidden">
     <div id="modal-match-end-card" class="modal-card" style="max-width:720px;"></div>
   </div>
+
+  <!-- ==================== TIERED WIN VFX & 3D 開牌 OVERLAY ==================== -->
+  <div id="win-reveal-overlay" class="win-reveal-overlay hidden"></div>
 
   <!-- ==================== MODAL: ROUND RESULT ==================== -->
   <div id="modal-result" class="modal-backdrop hidden">
