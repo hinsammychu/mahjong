@@ -13,15 +13,14 @@
     appId: "1:590830924261:web:27ee69de87daa50173bf0c"
   };
 
-  HKMJ.SUITS = ['m', 'p', 's']; // 萬, 筒, 索
-  HKMJ.WINDS = ['E', 'S', 'W', 'N']; // 東, 南, 西, 北
-  HKMJ.DRAGONS = ['C', 'F', 'B']; // 中, 發, 白
+  HKMJ.SUITS = ['m', 'p', 's'];
+  HKMJ.WINDS = ['E', 'S', 'W', 'N'];
+  HKMJ.DRAGONS = ['C', 'F', 'B'];
   HKMJ.HONORS = ['E', 'S', 'W', 'N', 'C', 'F', 'B'];
-  HKMJ.SEASONS = ['f1', 'f2', 'f3', 'f4']; // 春夏秋冬
-  HKMJ.PLANTS = ['f5', 'f6', 'f7', 'f8']; // 梅蘭菊竹
+  HKMJ.SEASONS = ['f1', 'f2', 'f3', 'f4'];
+  HKMJ.PLANTS = ['f5', 'f6', 'f7', 'f8'];
   HKMJ.FLOWERS = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8'];
 
-  // 34 standard tile kinds in canonical sort order
   HKMJ.TILE_KINDS = [
     '1m', '2m', '3m', '4m', '5m', '6m', '7m', '8m', '9m',
     '1p', '2p', '3p', '4p', '5p', '6p', '7p', '8p', '9p',
@@ -68,7 +67,6 @@
     return idx === -1 ? tile : tile.slice(0, idx);
   };
 
-  // Copy #0 of 5m, 5p, 5s acts as Japanese Aka-Dora (赤寶牌) when JP ruleset + redFives enabled
   HKMJ.isRedFive = function (tile) {
     return tile === '5m#0' || tile === '5p#0' || tile === '5s#0';
   };
@@ -78,12 +76,10 @@
     if (!c) return '';
     if (c.length === 2 && HKMJ.SUITS.includes(c[1])) {
       const n = Number(c[0]);
-      const next = n === 9 ? 1 : n + 1;
-      return `${next}${c[1]}`;
+      return `${n === 9 ? 1 : n + 1}${c[1]}`;
     }
     const windNext = { E: 'S', S: 'W', W: 'N', N: 'E' };
     if (windNext[c]) return windNext[c];
-    // Official Japanese Riichi Mahjong dragon order: 白(B) -> 發(F) -> 中(C) -> 白(B)
     const dragonNext = { B: 'F', F: 'C', C: 'B' };
     if (dragonNext[c]) return dragonNext[c];
     return c;
@@ -95,18 +91,15 @@
   };
 
   HKMJ.isHonor = function (tile) {
-    const c = HKMJ.tileCode(tile);
-    return HKMJ.HONORS.includes(c);
+    return HKMJ.HONORS.includes(HKMJ.tileCode(tile));
   };
 
   HKMJ.isWind = function (tile) {
-    const c = HKMJ.tileCode(tile);
-    return HKMJ.WINDS.includes(c);
+    return HKMJ.WINDS.includes(HKMJ.tileCode(tile));
   };
 
   HKMJ.isDragon = function (tile) {
-    const c = HKMJ.tileCode(tile);
-    return HKMJ.DRAGONS.includes(c);
+    return HKMJ.DRAGONS.includes(HKMJ.tileCode(tile));
   };
 
   HKMJ.isTerminal = function (tile) {
@@ -120,14 +113,12 @@
 
   HKMJ.tileSuit = function (tile) {
     const c = HKMJ.tileCode(tile);
-    if (c.length === 2 && HKMJ.SUITS.includes(c[1])) return c[1];
-    return null;
+    return c.length === 2 && HKMJ.SUITS.includes(c[1]) ? c[1] : null;
   };
 
   HKMJ.tileNumber = function (tile) {
     const c = HKMJ.tileCode(tile);
-    if (c.length === 2 && HKMJ.SUITS.includes(c[1])) return Number(c[0]);
-    return 0;
+    return c.length === 2 && HKMJ.SUITS.includes(c[1]) ? Number(c[0]) : 0;
   };
 
   HKMJ.flowerSeatIndex = function (tile) {
@@ -191,23 +182,12 @@
     let tier = '';
     let base = 0;
 
-    if (h >= 13) {
-      tier = '役滿';
-      base = 8000;
-    } else if (h >= 11) {
-      tier = '三倍滿';
-      base = 6000;
-    } else if (h >= 8) {
-      tier = '倍滿';
-      base = 4000;
-    } else if (h >= 6) {
-      tier = '跳滿';
-      base = 3000;
-    } else if (h >= 5) {
-      tier = '滿貫';
-      base = 2000;
-    } else {
-      // Standard 30-fu calculation: base = 30 * 2^(2 + han)
+    if (h >= 13) { tier = '役滿'; base = 8000; }
+    else if (h >= 11) { tier = '三倍滿'; base = 6000; }
+    else if (h >= 8) { tier = '倍滿'; base = 4000; }
+    else if (h >= 6) { tier = '跳滿'; base = 3000; }
+    else if (h >= 5) { tier = '滿貫'; base = 2000; }
+    else {
       base = Math.min(2000, 30 * Math.pow(2, 2 + Math.max(1, h)));
       tier = base >= 2000 ? '滿貫' : `${h}飜`;
     }
@@ -231,13 +211,13 @@
     };
   };
 
-  // ==================== 9 FANTASY PROTAGONISTS (PASSIVE & ACTIVE SKILLS) ====================
+  // ==================== 9 PLAYABLE JAPANESE ANIME PROTAGONISTS ====================
   HKMJ.CHARACTERS = [
     {
       id: 'jade',
       name: '林清妍',
       title: '翡翠龍姬',
-      avatar: 'assets/char_jade.svg',
+      avatar: 'assets/char_jade.jpg',
       accent: '#10b981',
       accentSoft: 'rgba(16, 185, 129, 0.22)',
       skillType: 'passive',
@@ -252,7 +232,7 @@
       id: 'pairs',
       name: '陳對王',
       title: '赤焰雙龍',
-      avatar: 'assets/char_pairs.svg',
+      avatar: 'assets/char_pairs.jpg',
       accent: '#ef4444',
       accentSoft: 'rgba(239, 68, 68, 0.22)',
       skillType: 'passive',
@@ -267,7 +247,7 @@
       id: 'honor',
       name: '周字豪',
       title: '玄天星君',
-      avatar: 'assets/char_honor.svg',
+      avatar: 'assets/char_honor.jpg',
       accent: '#8b5cf6',
       accentSoft: 'rgba(139, 92, 246, 0.22)',
       skillType: 'passive',
@@ -282,7 +262,7 @@
       id: 'sense',
       name: '蘇靈兒',
       title: '蒼瞳預言家',
-      avatar: 'assets/char_sense.svg',
+      avatar: 'assets/char_sense.jpg',
       accent: '#06b6d4',
       accentSoft: 'rgba(6, 182, 212, 0.22)',
       skillType: 'passive',
@@ -297,22 +277,22 @@
       id: 'aura_plus1',
       name: '星璃',
       title: '蒼穹祝禱者',
-      avatar: 'assets/char_aura.svg',
+      avatar: 'assets/char_aura.jpg',
       accent: '#facc15',
       accentSoft: 'rgba(250, 204, 21, 0.22)',
       skillType: 'passive',
-      skillTypeLabel: '被動・全場光環',
-      skillId: 'global_win_plus1',
+      skillTypeLabel: '被動・專屬加番',
+      skillId: 'self_win_plus1',
       skillName: '聖詠加冕',
-      skillTag: '全場食糊+1翻',
-      skillDesc: '【被動光環】只要星璃在場，全場所有人（包括自己與對手）食糊時額外＋1 翻／飜！港式可助 2 翻直達 3 翻起糊，日式讓滿貫輕鬆躍升跳滿！',
-      quote: '「願星辰祝禱降臨牌桌，讓每一次和牌都綻放奇蹟！」'
+      skillTag: '自己食糊+1翻',
+      skillDesc: '【被動】只有自己食糊／和牌結算時額外＋1 翻／飜（對手不會受惠）！港式可助自己 2 翻直達 3 翻起糊，日式讓滿貫躍升跳滿！',
+      quote: '「願星辰祝禱只為我降臨，讓每一次和牌都綻放奇蹟！」'
     },
     {
       id: 'seer',
       name: '月詠玲',
       title: '星界占卜師',
-      avatar: 'assets/char_seer.svg',
+      avatar: 'assets/char_seer.jpg',
       accent: '#38bdf8',
       accentSoft: 'rgba(56, 189, 248, 0.22)',
       skillType: 'active',
@@ -321,14 +301,14 @@
       skillId: 'draw_pick_two',
       skillName: '雙星預視',
       skillTag: '摸牌二選一×5',
-      skillDesc: '【主動・每局限 5 次】輪到自己摸牌時，可發動預視檢視牌池中的 2 張牌並任選 1 張入手（另一張歸還牌山），大幅加速聽牌與自摸！',
+      skillDesc: '【主動・每局限 5 次】輪到自己摸牌時，從牌池抽出 2 張牌隨機左右洗位供你任選 1 張入手（另一張歸還牌山），大幅加速聽牌與自摸！',
       quote: '「命運分岔之時，雙星會為我揭示最完美的牌路。」'
     },
     {
       id: 'alchemist',
       name: '艾莉絲',
       title: '幻鏡鍊金師',
-      avatar: 'assets/char_alchemist.svg',
+      avatar: 'assets/char_alchemist.jpg',
       accent: '#e879f9',
       accentSoft: 'rgba(232, 121, 249, 0.22)',
       skillType: 'active',
@@ -344,7 +324,7 @@
       id: 'flower',
       name: '何彩鳳',
       title: '緋櫻花靈',
-      avatar: 'assets/char_flower.svg',
+      avatar: 'assets/char_flower.jpg',
       accent: '#ec4899',
       accentSoft: 'rgba(236, 72, 153, 0.22)',
       skillType: 'passive',
@@ -359,7 +339,7 @@
       id: 'speed',
       name: '雷阿星',
       title: '疾風雷影',
-      avatar: 'assets/char_speed.svg',
+      avatar: 'assets/char_speed.jpg',
       accent: '#f59e0b',
       accentSoft: 'rgba(245, 158, 11, 0.22)',
       skillType: 'passive',
@@ -372,21 +352,180 @@
     }
   ];
 
+  // ==================== 3 POWERFUL STORY MODE BOSSES ====================
+  HKMJ.BOSS_CHARACTERS = [
+    {
+      id: 'boss_riichi',
+      name: '九條夜叉',
+      title: '蒼炎劍聖【BOSS】',
+      avatar: 'assets/boss_riichi.jpg',
+      accent: '#f97316',
+      accentSoft: 'rgba(249, 115, 22, 0.28)',
+      isBoss: true,
+      skillType: 'boss',
+      skillTypeLabel: '魔王技・開局天聽',
+      skillId: 'boss_instant_riichi',
+      skillName: '一閃・天聽立直',
+      skillTag: '起手即可立直',
+      skillDesc: '【強力 Boss 能力】每局起手直接獲得已達門前清聽牌狀態的手牌，第一巡即可宣告立直（日式更可發動雙立直 2 飜）！',
+      quote: '「蒼炎出鞘，一巡定生死——接得住本座的開局立直嗎？」'
+    },
+    {
+      id: 'boss_honors',
+      name: '安倍玄夜',
+      title: '幽冥陰陽師【BOSS】',
+      avatar: 'assets/boss_honors.jpg',
+      accent: '#a855f7',
+      accentSoft: 'rgba(168, 85, 247, 0.28)',
+      isBoss: true,
+      skillType: 'boss',
+      skillTypeLabel: '魔王技・雙魂字刻',
+      skillId: 'boss_double_honor_triplets',
+      skillName: '雙魂降靈・雙字刻',
+      skillTag: '起手兩副字牌刻子',
+      skillDesc: '【強力 Boss 能力】每局起手必定持有最少 2 組不同的字牌刻子（三元牌或風牌各 3 張），開局即威脅大三元、小三元與超高番對對糊！',
+      quote: '「百鬼夜行，雙字刻降臨——你的點數早已寫入生死簿。」'
+    },
+    {
+      id: 'boss_sanshoku',
+      name: '神樂白蓮',
+      title: '天命幻帝【FINAL BOSS】',
+      avatar: 'assets/boss_sanshoku.jpg',
+      accent: '#fbbf24',
+      accentSoft: 'rgba(251, 191, 36, 0.3)',
+      isBoss: true,
+      skillType: 'boss',
+      skillTypeLabel: '最終魔王技・萬象同調',
+      skillId: 'boss_sanshoku_or_iipeikou',
+      skillName: '萬象同調・三色／盃口',
+      skillTag: '起手三色同順／一盃口',
+      skillDesc: '【最終 Boss 能力】每局起手隨機獲得完整「三色同順」（萬筒索同數三順共 9 張）或「一盃口」（兩組完全相同順子共 6 張），極速成型華麗大牌！',
+      quote: '「萬象歸一，三色同調——向天命幻帝證明你配得上雀聖之名吧！」'
+    }
+  ];
+
+  HKMJ.ALL_CHARACTERS = [...HKMJ.CHARACTERS, ...HKMJ.BOSS_CHARACTERS];
+
   HKMJ.getCharacter = function (id) {
-    return HKMJ.CHARACTERS.find((c) => c.id === id) || HKMJ.CHARACTERS[0];
+    return HKMJ.ALL_CHARACTERS.find((c) => c.id === id) || HKMJ.CHARACTERS[0];
+  };
+
+  // ==================== STORY MODE: 6 CHAPTERS (東南兩圈半庄) ====================
+  HKMJ.STORY_STAGES = [
+    {
+      id: 'ch1',
+      chapter: '第一章',
+      title: '翡翠茶館的初試',
+      subtitle: '東南半庄・新秀切磋',
+      isBossStage: false,
+      bossId: null,
+      opponents: ['jade', 'pairs', 'speed'],
+      winCondition: 'top2',
+      winConditionText: '東南兩圈半庄結束時名列【前 2 名】即過關',
+      introDialogue: [
+        { speaker: 'jade', text: '歡迎來到雀聖物語的起點——翡翠茶館。東南兩圈半庄，請先在我們三人面前展示你的牌藝吧！' },
+        { speaker: 'pairs', text: '起手三對子已經蠢蠢欲動，可別在東風圈就被打得落花流水啊！' }
+      ],
+      victoryText: '漂亮的半庄勝利！你的名聲已傳遍茶館，下一站前往星月神殿！'
+    },
+    {
+      id: 'ch2',
+      chapter: '第二章',
+      title: '星月神殿的占卜',
+      subtitle: '東南半庄・預言與占星',
+      isBossStage: false,
+      bossId: null,
+      opponents: ['seer', 'sense', 'flower'],
+      winCondition: 'top2',
+      winConditionText: '東南兩圈半庄結束時名列【前 2 名】即過關',
+      introDialogue: [
+        { speaker: 'seer', text: '星象預言了你的到來……在雙星預視與蒼瞳透視之間，你能看破命運的牌河嗎？' },
+        { speaker: 'sense', text: '一旦你敢立直，你的糊牌在我眼中無所遁形喔。' }
+      ],
+      victoryText: '你成功突破了星月神殿的心理博弈！然而遠方正湧來一股熾熱的蒼炎殺氣……'
+    },
+    {
+      id: 'ch3',
+      chapter: '第三章',
+      title: '蒼炎劍聖降臨',
+      subtitle: '⚔️ BOSS 戰・起手即可立直',
+      isBossStage: true,
+      bossId: 'boss_riichi',
+      opponents: ['boss_riichi', 'honor', 'alchemist'],
+      winCondition: 'beat_boss',
+      winConditionText: '半庄結束時【總分高於九條夜叉且達前 2 名】即討伐成功',
+      introDialogue: [
+        { speaker: 'boss_riichi', text: '吾乃蒼炎劍聖・九條夜叉。每局起手即達天聽立直——凡人，準備好迎接第一巡的烈焰斬擊吧！' },
+        { speaker: 'honor', text: '小心！面對起手立直的魔王，選用蘇靈兒《立直預警》或防守避銃將是制勝關鍵！' }
+      ],
+      victoryText: '震撼全場！你成功擋下九條夜叉的開局天聽立直，奪下蒼炎徽章！'
+    },
+    {
+      id: 'ch4',
+      chapter: '第四章',
+      title: '蒼穹鍊金聖域',
+      subtitle: '東南半庄・菁英對決',
+      isBossStage: false,
+      bossId: null,
+      opponents: ['aura_plus1', 'alchemist', 'jade'],
+      winCondition: 'rank1',
+      winConditionText: '東南兩圈半庄奪得【第 1 名】即過關',
+      introDialogue: [
+        { speaker: 'aura_plus1', text: '聖詠加冕的祝禱已降臨！接下來唯有真正能奪得第 1 名的強者，才有資格踏入幽冥殿堂。' },
+        { speaker: 'alchemist', text: '我的幻鏡鍊金隨時會換出關鍵絕張，可要睜大眼睛看緊喔！' }
+      ],
+      victoryText: '以第 1 名制霸聖域！幽冥結界的大門已經在你眼前敞開……'
+    },
+    {
+      id: 'ch5',
+      chapter: '第五章',
+      title: '幽冥百鬼夜行',
+      subtitle: '⚔️ BOSS 戰・起手兩副字牌刻子',
+      isBossStage: true,
+      bossId: 'boss_honors',
+      opponents: ['boss_honors', 'sense', 'pairs'],
+      winCondition: 'beat_boss',
+      winConditionText: '半庄結束時【總分高於安倍玄夜且達前 2 名】即討伐成功',
+      introDialogue: [
+        { speaker: 'boss_honors', text: '呵呵呵……幽冥陰陽師・安倍玄夜在此恭候。雙魂字刻已成，大三元與字一色的恐懼，好好品嚐吧！' },
+        { speaker: 'sense', text: '他每局開局就握有兩組字牌刻子，切忌隨意餵出中發白與場風牌！' }
+      ],
+      victoryText: '百鬼退散！你正面擊潰了安倍玄夜的雙字刻結界，前方只剩最後的玉座！'
+    },
+    {
+      id: 'ch6',
+      chapter: '終章',
+      title: '天命幻帝・終極決戰',
+      subtitle: '👑 FINAL BOSS・三大魔王齊聚',
+      isBossStage: true,
+      bossId: 'boss_sanshoku',
+      opponents: ['boss_sanshoku', 'boss_riichi', 'boss_honors'],
+      winCondition: 'rank1',
+      winConditionText: '在三大魔王圍攻的東南半庄中奪得【第 1 名】加冕雀聖！',
+      introDialogue: [
+        { speaker: 'boss_sanshoku', text: '歡迎登上天命玉座，挑戰者。吾乃神樂白蓮——以三色同順與一盃口之萬象同調，攜九條夜叉與安倍玄夜同枱迎戰！' },
+        { speaker: 'boss_riichi', text: '最後的東南兩圈半庄，拿出你最強的主角與牌技一決勝負吧！' }
+      ],
+      victoryText: '🏆 傳奇誕生！！你力壓三大魔王登頂雀聖之巔，正式加冕《雀聖物語》無雙冠軍！'
+    }
+  ];
+
+  HKMJ.getStoryStage = function (id) {
+    return HKMJ.STORY_STAGES.find((s) => s.id === id) || HKMJ.STORY_STAGES[0];
   };
 
   HKMJ.DEFAULT_SETTINGS = {
-    ruleset: 'hk',      // 'hk' (香港麻雀) | 'jp' (日本麻雀)
-    mode: 'skill',      // 'skill' | 'classic'
-    minFan: 3,          // HK: 3翻起糊 default; JP: always 1-yaku minimum
-    maxFan: 10,         // HK: 8 / 10 / 13
-    flowers: true,      // HK: 144 tiles with flowers; JP: always false (136 tiles)
-    redFives: true,     // JP: 3 Red Fives (赤寶牌 5m/5p/5s)
-    startingScore: 1000 // HK: 1000; JP: auto 25000
+    ruleset: 'hk',
+    mode: 'skill',
+    matchLength: 'endless', // 'endless' | 'hanchan' (東南兩圈半庄)
+    storyStageId: null,
+    minFan: 3,
+    maxFan: 10,
+    flowers: true,
+    redFives: true,
+    startingScore: 1000
   };
 
-  // ==================== FAN & YAKU GUIDE DATA ====================
   HKMJ.FAN_GUIDE = [
     { name: '天糊 / 地糊', fan: '13翻 (例牌)', desc: '莊家起手即糊，或閒家於第一巡無吃碰槓即糊。' },
     { name: '十三么', fan: '13翻 (例牌)', desc: '一萬、九萬、一筒、九筒、一索、九索及七種字牌各一張，加其中任意一張成對。' },
@@ -397,8 +536,8 @@
     { name: '小四喜 / 小三元', fan: '6翻 / 5翻', desc: '三風刻＋風將眼（6翻）；兩三元刻＋三元將眼（5翻）。' },
     { name: '混么九 / 七對子', fan: '4翻', desc: '全為一、九及字牌（4翻）；門前清七組對子（4翻）。' },
     { name: '混一色 / 對對糊', fan: '3翻', desc: '單一花色配搭字牌（3翻）；四組刻子／槓子加將眼（3翻）。' },
-    { name: '一台花 / 全求人', fan: '2翻', desc: '摸齊四季或四君子（2翻）；四副全落地單吊出銃（2翻）。' },
-    { name: '平糊 / 門前清 / 自摸', fan: '各 1翻', desc: '四組順子（1翻）、無副露（1翻）、自己摸牌食糊（1翻）。' },
+    { name: '一台花 / 全求人 / 三色同順', fan: '各 2翻', desc: '四季／四君子、四副全落地單吊出銃，或萬筒索三花色相同數字順子。' },
+    { name: '平糊 / 門前清 / 自摸 / 一盃口', fan: '各 1翻', desc: '四組順子、無副露、自摸食糊，或門前清兩組完全相同順子。' },
     { name: '立直 / 一發', fan: '各 1翻', desc: '門前清聽牌宣告立直（+1翻），一圈內無人吃碰槓食糊（+1翻）。' },
     { name: '三元牌 / 圈風 / 門風', fan: '各 1翻', desc: '中發白、圈風或自己門風的刻子／槓子。' },
     { name: '正花 / 無花 / 特殊食糊', fan: '各 1翻', desc: '門風正花、零花牌、槓上開花／花上食糊、搶槓、海底撈月。' }

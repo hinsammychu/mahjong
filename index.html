@@ -16,7 +16,7 @@
     <div class="page-shell">
       <header class="home-topbar">
         <div class="profile-chip">
-          <img id="topbar-avatar" src="assets/char_jade.svg" alt="頭像" />
+          <img id="topbar-avatar" src="assets/char_seer.jpg" alt="頭像" />
           <span id="topbar-name" class="profile-chip-name">雀神玩家</span>
           <button id="btn-edit-name" class="btn btn-sm" style="padding:3px 9px; font-size:11.5px;">✎ 改名</button>
           <span id="firebase-status-pill" class="pill pill-jade">● 連線就緒</span>
@@ -47,8 +47,19 @@
               <div class="nav-btn-left">
                 <div class="nav-btn-icon">⚔️</div>
                 <div>
-                  <div class="nav-btn-title">開始對戰 / 開設房間</div>
-                  <div class="nav-btn-sub">單機快速開局・建立 4 人多人房・加入好友房號</div>
+                  <div class="nav-btn-title">普通對戰 / 開設房間</div>
+                  <div class="nav-btn-sub">隨機 AI 主角單機開局・建立 4 人多人房・輸入房號加入</div>
+                </div>
+              </div>
+              <span class="nav-btn-arrow">→</span>
+            </button>
+
+            <button id="nav-go-story" class="menu-nav-btn story-accent">
+              <div class="nav-btn-left">
+                <div class="nav-btn-icon">📖</div>
+                <div>
+                  <div class="nav-btn-title">劇情模式（東南半庄・挑戰魔王）</div>
+                  <div class="nav-btn-sub">六大章節東南兩圈半庄制・對決三大強力專屬能力 Boss</div>
                 </div>
               </div>
               <span class="nav-btn-arrow">→</span>
@@ -286,6 +297,35 @@
     </div>
   </section>
 
+  <!-- ==================== SCREEN 4B: STORY MODE CAMPAIGN SUB-PAGE ==================== -->
+  <section id="screen-story" class="sanctuary-screen hidden">
+    <div class="page-shell">
+      <header class="subpage-header">
+        <button class="btn btn-sm btn-back-home">← 返回主選單</button>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/story_crest.jpg" alt="劇情徽章" style="width:36px; height:36px; border-radius:9px; border:1.5px solid var(--gold-main);" />
+          <h2 class="subpage-title">📖 劇情模式・東南兩圈半庄</h2>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button id="btn-story-ruleset" class="btn btn-sm">🇭🇰 香港麻雀</button>
+          <button id="btn-story-unlock-all" class="btn btn-sm">🔓 自由解鎖全部章節</button>
+        </div>
+      </header>
+
+      <div class="story-layout">
+        <div class="panel-card" style="padding:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <span style="font-family:var(--font-serif); font-size:16.5px; color:var(--gold-bright);">🗺️ 章節征途（共 6 章・3 位強力 Boss）</span>
+            <span id="story-progress-pill" class="pill pill-gold">通關 0/6</span>
+          </div>
+          <div id="story-stages-list" class="story-stages-list"></div>
+        </div>
+
+        <div id="story-stage-brief" class="panel-card story-brief-card"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== SCREEN 5: MULTIPLAYER ROOM LOBBY ==================== -->
   <section id="screen-lobby" class="sanctuary-screen hidden">
     <div class="page-shell">
@@ -370,6 +410,16 @@
   <div id="skill-toast-stack" class="skill-toast-stack"></div>
   <div id="callout-layer"></div>
 
+  <!-- ==================== MODAL: STORY INTRO DIALOGUE ==================== -->
+  <div id="modal-story-intro" class="modal-backdrop hidden">
+    <div id="modal-story-intro-card" class="modal-card" style="max-width:680px;"></div>
+  </div>
+
+  <!-- ==================== MODAL: HANCHAN / STORY MATCH END ==================== -->
+  <div id="modal-match-end" class="modal-backdrop hidden">
+    <div id="modal-match-end-card" class="modal-card" style="max-width:720px;"></div>
+  </div>
+
   <!-- ==================== MODAL: ROUND RESULT ==================== -->
   <div id="modal-result" class="modal-backdrop hidden">
     <div id="modal-result-card" class="modal-card"></div>
@@ -386,7 +436,7 @@
         <button id="btn-close-guide" class="btn btn-sm">✕ 關閉</button>
       </div>
       <div class="filter-tabs" id="guide-tabs" style="margin-top:14px;">
-        <button class="filter-tab active" data-tab="skills">✨ 9 位主角技能</button>
+        <button class="filter-tab active" data-tab="skills">✨ 9 位主角與 3 位 Boss 技能</button>
         <button class="filter-tab" data-tab="hk">🇭🇰 香港麻雀番數表</button>
         <button class="filter-tab" data-tab="jp">🇯🇵 日本麻雀役種表</button>
       </div>

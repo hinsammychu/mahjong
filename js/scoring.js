@@ -199,8 +199,8 @@
     if (params.isLastTile) {
       items.push({ name: params.isTsumo ? '海底撈月' : '河底撈魚', fan: 1 });
     }
-    if (params.globalWinBonusFan > 0) {
-      items.push({ name: '聖詠加冕（星璃光環）', fan: params.globalWinBonusFan });
+    if (params.selfWinBonusFan > 0) {
+      items.push({ name: '聖詠加冕（星璃專屬）', fan: params.selfWinBonusFan });
     }
   }
 
@@ -371,6 +371,24 @@
       items.push({ name: '平糊', fan: 1 });
     }
 
+    // Bonus HK new-style sequence patterns (supports Boss 3 三色同順 / 一盃口 in HK mode too!)
+    const hkSeqStarts = new Set(allSets.filter((s) => s.type === 'seq').map((s) => s.tiles[0]));
+    for (let n = 0; n <= 6; n++) {
+      if (hkSeqStarts.has(n) && hkSeqStarts.has(9 + n) && hkSeqStarts.has(18 + n)) {
+        items.push({ name: '三色同順', fan: 2 });
+        break;
+      }
+    }
+    if (isMenzen) {
+      const hkSeqCnt = {};
+      for (const s of decomp.sets) {
+        if (s.type === 'seq') hkSeqCnt[s.tiles[0]] = (hkSeqCnt[s.tiles[0]] || 0) + 1;
+      }
+      if (Object.values(hkSeqCnt).some((c) => c >= 2)) {
+        items.push({ name: '一盃口', fan: 1 });
+      }
+    }
+
     if (!isBigThreeDragons && !isSmallThreeDragons) {
       if (triKinds.has(31)) items.push({ name: '紅中', fan: 1 });
       if (triKinds.has(32)) items.push({ name: '發財', fan: 1 });
@@ -496,8 +514,8 @@
       items.push(...doraItems);
     }
 
-    if (params.globalWinBonusFan > 0) {
-      items.push({ name: '聖詠加冕（星璃光環）', fan: params.globalWinBonusFan });
+    if (params.selfWinBonusFan > 0) {
+      items.push({ name: '聖詠加冕（星璃專屬）', fan: params.selfWinBonusFan });
     }
 
     const totalHan = items.reduce((s, it) => s + it.fan, 0);
@@ -762,8 +780,8 @@
     // HK special instant win: All 8 flowers
     if (ruleset === 'hk' && params.flowersEnabled && flowers.length === 8 && params.checkEightFlowers) {
       const items = [{ name: '八仙過海', fan: 8 }];
-      if (params.globalWinBonusFan > 0) {
-        items.push({ name: '聖詠加冕（星璃光環）', fan: params.globalWinBonusFan });
+      if (params.selfWinBonusFan > 0) {
+        items.push({ name: '聖詠加冕（星璃專屬）', fan: params.selfWinBonusFan });
       }
       return { ...finalizeHKScore(items, maxFan), pattern: 'eight_flowers' };
     }
@@ -893,7 +911,7 @@
         flowersEnabled: ruleset === 'hk' && context.flowersEnabled !== false,
         doraIndicators: context.doraIndicators || [],
         redFives: context.redFives !== false,
-        globalWinBonusFan: context.globalWinBonusFan || 0,
+        selfWinBonusFan: context.selfWinBonusFan || 0,
         maxFan
       };
 

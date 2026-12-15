@@ -11,6 +11,15 @@
     return uid;
   }
 
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   function generateRoomCode() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = 'HK';
@@ -81,7 +90,8 @@
       doraIndicators: Array.isArray(ps.doraIndicators) ? ps.doraIndicators : [],
       skillEvents: Array.isArray(ps.skillEvents) ? ps.skillEvents : [],
       pendingClaimSeats: Array.isArray(ps.pendingClaimSeats) ? ps.pendingClaimSeats : [],
-      roundResult
+      roundResult,
+      matchResult: ps.matchResult || null
     };
   }
 
@@ -119,6 +129,7 @@
       skillHighlightCodes: Array.isArray(ph.skillHighlightCodes) ? ph.skillHighlightCodes : [],
       dangerInfo: Array.isArray(ph.dangerInfo) ? ph.dangerInfo : [],
       isFuriten: !!ph.isFuriten,
+      selfWinBonusFan: ph.selfWinBonusFan || 0,
       currentWaits: Array.isArray(ph.currentWaits) ? ph.currentWaits : [],
       turnOptions: to,
       claimOptions: co,
@@ -217,10 +228,9 @@
       this.isHost = true;
 
       const finalSettings = { ...HKMJ.DEFAULT_SETTINGS, ...(settings || {}) };
-      // Pick 3 distinct characters for AI opponents
-      const otherChars = HKMJ.CHARACTERS.filter((c) => c.id !== characterId);
+      // Randomly pick 3 distinct AI characters from the full roster for normal matches!
+      const otherChars = shuffleArray(HKMJ.CHARACTERS.filter((c) => c.id !== characterId));
       const aiChars = [otherChars[0], otherChars[1], otherChars[2]];
-      const aiNames = HKMJ.AI_NAMES.slice(0, 3);
 
       const seatConfigs = [
         { seat: 0, uid: this.uid, name: playerName || '雀神玩家', isAI: false, characterId },
@@ -232,6 +242,48 @@
       this.seats = seatConfigs.map((s) => ({ ...s, ready: true, connected: true }));
       this.roomMeta = {
         code: 'LOCAL',
+        hostUid: this.uid,
+        status: 'playing',
+        settings: finalSettings
+      };
+
+      this.engine = new HKMJ.GameEngine(finalSettings, seatConfigs);
+      this.engine.startRound();
+      this._syncLocalState();
+      this._scheduleHostAutomation();
+    }
+
+    startStoryGame(playerName, characterId, stageId, baseSettings) {
+      this.leaveRoom();
+      this.mode = 'offline';
+      this.roomCode = 'STORY';
+      this.mySeat = 0;
+      this.isHost = true;
+
+      const stage = HKMJ.getStoryStage(stageId);
+      const finalSettings = {
+        ...HKMJ.DEFAULT_SETTINGS,
+        ...(baseSettings || {}),
+        mode: 'skill',
+        matchLength: 'hanchan',
+        storyStageId: stage.id
+      };
+
+      const oppChars = stage.opponents.map((id) => HKMJ.getCharacter(id));
+      const seatConfigs = [
+        { seat: 0, uid: this.uid, name: playerName || '挑戰者', isAI: false, characterId },
+        ...oppChars.map((ch, idx) => ({
+          seat: idx + 1,
+          uid: `story_ai_${idx + 1}`,
+          name: ch.name,
+          isAI: true,
+          characterId: ch.id
+        }))
+      ];
+
+      this.seats = seatConfigs.map((s) => ({ ...s, ready: true, connected: true }));
+      this.roomMeta = {
+        code: 'STORY',
         hostUid: this.uid,
         status: 'playing',
         settings: finalSettings
@@ -293,7 +345,7 @@
 
       const code = generateRoomCode();
       const finalSettings = { ...HKMJ.DEFAULT_SETTINGS, ...(settings || {}) };
-      const otherChars = HKMJ.CHARACTERS.filter((c) => c.id !== characterId);
+      const otherChars = shuffleArray(HKMJ.CHARACTERS.filter((c) => c.id !== characterId));
 
       const seats = [
         {
@@ -552,15 +604,12 @@
 
     async hostStartOnlineGame() {
       if (this.mode !== 'online' || !this.isHost || !this.roomCode) return;
-      // Auto-fill any empty open seats with AI bots
-      const usedChars = new Set(this.seats.filter((s) => s.uid).map((s) => s.characterId));
+      // Auto-fill any empty open seats with randomly chosen distinct AI bots
+      const usedChars = new Set(this.seats.filter((s) => s.uid && !s.isAI).map((s) => s.characterId));
+      const availablePool = shuffleArray(HKMJ.CHARACTERS.filter((c) => !usedChars.has(c.id)));
       const finalSeats = this.seats.map((s, idx) => {
         if (s.uid && !s.isAI) return s;
-        let charId = s.characterId;
-        if (!s.isAI && usedChars.has(charId)) {
-          const alt = HKMJ.CHARACTERS.find((c) => !usedChars.has(c.id));
-          if (alt) charId = alt.id;
-        }
+        let charId = s.isAI && !usedChars.has(s.characterId) ? s.characterId : (availablePool.shift()?.id || s.characterId);
         usedChars.add(charId);
         const ch = HKMJ.getCharacter(charId);
         return {
@@ -665,7 +714,7 @@
       if (!this.engine) return;
 
       const phase = this.engine.phase;
-      if (phase === 'round_end' || phase === 'game_over') return;
+      if (phase === 'round_end' || phase === 'match_end' || phase === 'game_over') return;
 
       // Case 1: Claim Window -> respond automatically for any pending AI seats!
       if (phase === 'claim_window' || phase === 'robbing_kong') {

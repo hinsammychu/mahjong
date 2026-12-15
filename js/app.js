@@ -8,10 +8,13 @@
   // ==================== UI STATE ====================
   const ui = {
     screen: 'home',
-    selectedRuleset: localStorage.getItem('hkmj_ruleset') || 'hk', // 'hk' | 'jp'
-    selectedMode: localStorage.getItem('hkmj_mode') || 'skill',    // 'skill' | 'classic'
-    selectedCharId: localStorage.getItem('hkmj_char') || 'jade',
+    selectedRuleset: localStorage.getItem('hkmj_ruleset') || 'hk',
+    selectedMode: localStorage.getItem('hkmj_mode') || 'skill',
+    selectedCharId: localStorage.getItem('hkmj_char') || 'seer',
     playerName: localStorage.getItem('hkmj_name') || '雀神玩家',
+    selectedStoryId: localStorage.getItem('hkmj_story_sel') || 'ch1',
+    clearedStages: JSON.parse(localStorage.getItem('hkmj_story_cleared') || '[]'),
+    storyUnlockAll: localStorage.getItem('hkmj_story_unlock_all') === 'true',
     charFilter: 'all',
     guideTab: 'skills',
     selectedTileId: null,
@@ -47,17 +50,269 @@
 
   function showScreen(name) {
     ui.screen = name;
-    ['home', 'mode', 'characters', 'play', 'lobby', 'game'].forEach((s) => {
+    ['home', 'mode', 'characters', 'play', 'story', 'lobby', 'game'].forEach((s) => {
       const el = $(`screen-${s}`);
       if (el) el.classList.toggle('hidden', s !== name);
     });
     if (name !== 'game') {
+      $('skill-toast-stack').innerHTML = '';
+      $('callout-layer').innerHTML = '';
       $('skill-pick-overlay').classList.add('hidden');
+      $('modal-result').classList.add('hidden');
+      $('modal-match-end').classList.add('hidden');
     }
     if (name === 'home') renderHomeScreen();
     if (name === 'mode') renderModePage();
     if (name === 'characters') renderCharactersPage();
     if (name === 'play') renderPlayPage();
+    if (name === 'story') renderStoryPage();
+  }
+
+  function isStageUnlocked(idx) {
+    if (ui.storyUnlockAll || idx === 0) return true;
+    const prev = HKMJ.STORY_STAGES[idx - 1];
+    return prev && ui.clearedStages.includes(prev.id);
+  }
+
+  function markStageCleared(stageId) {
+    if (!stageId) return;
+    if (!ui.clearedStages.includes(stageId)) {
+      ui.clearedStages.push(stageId);
+      localStorage.setItem('hkmj_story_cleared', JSON.stringify(ui.clearedStages));
+    }
+  }
+
+  // ==================== SCREEN 4B: STORY MODE CAMPAIGN ====================
+  function renderStoryPage() {
+    const isJP = ui.selectedRuleset === 'jp';
+    $('btn-story-ruleset').textContent = isJP ? '🇯🇵 日本麻雀（點此切換）' : '🇭🇰 香港麻雀（點此切換）';
+    $('btn-story-unlock-all').textContent = ui.storyUnlockAll ? '🔓 已解鎖全部章節' : '🔒 自由解鎖全部章節';
+    $('story-progress-pill').textContent = `通關 ${ui.clearedStages.length}/${HKMJ.STORY_STAGES.length}`;
+
+    $('story-stages-list').innerHTML = HKMJ.STORY_STAGES.map((st, idx) => {
+      const unlocked = isStageUnlocked(idx);
+      const cleared = ui.clearedStages.includes(st.id);
+      const selected = st.id === ui.selectedStoryId;
+      const oppImgs = st.opponents
+        .map((id) => {
+          const ch = HKMJ.getCharacter(id);
+          return `<img src="${ch.avatar}" alt="${escapeHtml(ch.name)}" class="${ch.isBoss ? 'boss-ring' : ''}" title="${escapeHtml(ch.name)}" />`;
+        })
+        .join('');
+      const statusPill = cleared
+        ? `<span class="pill pill-jade">✓ 已通關</span>`
+        : !unlocked
+        ? `<span class="pill">🔒 未解鎖</span>`
+        : st.isBossStage
+        ? `<span class="pill pill-crimson">⚔️ BOSS</span>`
+        : `<span class="pill pill-gold">可挑戰</span>`;
+
+      return `
+        <button type="button" class="story-stage-item ${st.isBossStage ? 'is-boss' : ''} ${selected ? 'selected' : ''} ${
+        !unlocked ? 'locked' : ''
+      }" data-stage="${st.id}" ${!unlocked ? 'disabled' : ''}>
+          <div style="min-width:0;">
+            <div style="display:flex; align-items:center; gap:7px;">
+              <strong style="font-size:15px; color:${st.isBossStage ? '#fdba74' : '#fff'};">${escapeHtml(st.chapter)}・${escapeHtml(st.title)}</strong>
+              ${statusPill}
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${escapeHtml(st.subtitle)}</div>
+          </div>
+          <div class="story-mini-avatars">${oppImgs}</div>
+        </button>
+      `;
+    }).join('');
+
+    $('story-stages-list').querySelectorAll('.story-stage-item:not(.locked)').forEach((btn) => {
+      btn.onclick = () => {
+        HKMJ.audio.playSelect();
+        ui.selectedStoryId = btn.dataset.stage;
+        localStorage.setItem('hkmj_story_sel', ui.selectedStoryId);
+        renderStoryPage();
+      };
+    });
+
+    const st = HKMJ.getStoryStage(ui.selectedStoryId);
+    const myChar = HKMJ.getCharacter(ui.selectedCharId);
+    const bossChar = st.bossId ? HKMJ.getCharacter(st.bossId) : null;
+
+    const oppsHtml = st.opponents
+      .map((id) => {
+        const ch = HKMJ.getCharacter(id);
+        return `
+          <div class="story-opp-card ${ch.isBoss ? 'boss-card' : ''}">
+            <img src="${ch.avatar}" alt="${escapeHtml(ch.name)}" style="border-color:${ch.accent};" />
+            <div style="font-weight:900; font-size:13.5px;">${escapeHtml(ch.name)}</div>
+            <div style="font-size:11px; color:${ch.accent};">${escapeHtml(ch.title)}</div>
+            <span class="pill ${ch.isBoss ? 'pill-crimson' : 'pill-gold'}" style="font-size:10.5px;">${escapeHtml(ch.skillTag)}</span>
+          </div>
+        `;
+      })
+      .join('');
+
+    const bossBoxHtml = bossChar
+      ? `
+        <div style="padding:12px 14px; border-radius:14px; background:linear-gradient(135deg, rgba(127,29,29,0.45), rgba(30,10,45,0.65)); border:1.5px solid ${bossChar.accent};">
+          <div style="font-weight:900; font-size:14px; color:#fde047;">🔥 魔王專屬能力：${escapeHtml(bossChar.name)}・《${escapeHtml(bossChar.skillName)}》</div>
+          <div style="font-size:12.8px; color:#f1f5f9; margin-top:4px; line-height:1.55;">${escapeHtml(bossChar.skillDesc)}</div>
+        </div>`
+      : '';
+
+    $('story-stage-brief').innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div>
+          <span class="pill ${st.isBossStage ? 'pill-crimson' : 'pill-gold'}">${escapeHtml(st.chapter)}・東南兩圈半庄</span>
+          <h3 style="font-family:var(--font-serif); font-size:24px; color:var(--gold-bright); margin-top:6px;">${escapeHtml(st.title)}</h3>
+        </div>
+        <span class="pill ${isJP ? 'pill-cyan' : 'pill-jade'}">${isJP ? '🇯🇵 日本麻雀' : '🇭🇰 香港麻雀'}</span>
+      </div>
+      <div style="font-size:13px; color:#d1fae5; padding:9px 12px; border-radius:10px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.35);">
+        🎯 <strong>過關條件：</strong>${escapeHtml(st.winConditionText)}
+      </div>
+      <div>
+        <div class="form-label">本關對戰對手（技能全開）</div>
+        <div class="story-opp-grid">${oppsHtml}</div>
+      </div>
+      ${bossBoxHtml}
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:12px; background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.1);">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="${myChar.avatar}" alt="${escapeHtml(myChar.name)}" style="width:42px; height:42px; border-radius:10px; border:1.8px solid ${myChar.accent};" />
+          <div>
+            <div style="font-size:13px; font-weight:800;">你的出戰主角：${escapeHtml(myChar.name)}</div>
+            <div style="font-size:11.5px; color:${myChar.accent};">《${escapeHtml(myChar.skillName)}》・${escapeHtml(myChar.skillTag)}</div>
+          </div>
+        </div>
+        <button id="btn-story-pick-char" class="btn btn-sm">更換主角</button>
+      </div>
+      <button id="btn-story-launch" class="btn btn-gold" style="padding:14px 20px; font-size:16.5px;">⚔️ 開始本章東南半庄對決</button>
+    `;
+
+    $('btn-story-pick-char').onclick = () => showScreen('characters');
+    $('btn-story-launch').onclick = () => openStoryIntroModal(st);
+  }
+
+  function openStoryIntroModal(stage) {
+    const modal = $('modal-story-intro');
+    const card = $('modal-story-intro-card');
+    const linesHtml = (stage.introDialogue || [])
+      .map((line) => {
+        const ch = HKMJ.getCharacter(line.speaker);
+        return `
+          <div class="dialogue-line" style="border-color:${ch.accent}66;">
+            <img src="${ch.avatar}" alt="${escapeHtml(ch.name)}" style="border-color:${ch.accent};" />
+            <div>
+              <div style="font-weight:900; font-size:14.5px; color:${ch.accent};">${escapeHtml(ch.name)}（${escapeHtml(ch.title)}）</div>
+              <div style="font-size:13.8px; color:#f8fafc; margin-top:4px; line-height:1.55;">「${escapeHtml(line.text)}」</div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    card.innerHTML = `
+      <div class="result-header">
+        <div>
+          <span class="pill ${stage.isBossStage ? 'pill-crimson' : 'pill-gold'}">${escapeHtml(stage.chapter)}・東南兩圈半庄</span>
+          <h2 class="result-banner-title" style="font-size:24px; margin-top:6px;">${escapeHtml(stage.title)}</h2>
+        </div>
+        <button id="btn-cancel-story-intro" class="btn btn-sm">取消</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">${linesHtml}</div>
+      <div style="margin-top:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <span style="font-size:12.5px; color:#a7f3d0;">🎯 ${escapeHtml(stage.winConditionText)}</span>
+        <button id="btn-confirm-story-start" class="btn btn-gold" style="padding:12px 28px; font-size:16px;">⚔️ 進入牌枱開戰！</button>
+      </div>
+    `;
+    modal.classList.remove('hidden');
+
+    $('btn-cancel-story-intro').onclick = () => modal.classList.add('hidden');
+    $('btn-confirm-story-start').onclick = () => {
+      modal.classList.add('hidden');
+      savePrefs();
+      ui.selectedTileId = null;
+      ui.lastShownBannerSeq = 0;
+      ui.lastShownSkillSeq = 0;
+      ui.lastDiscardSeq = 0;
+      net.startStoryGame(ui.playerName, ui.selectedCharId, stage.id, getConfiguredSettings());
+    };
+  }
+
+  function renderMatchEndModal(ps) {
+    const mr = ps.matchResult;
+    if (!mr) return;
+    $('modal-result').classList.add('hidden');
+    const modal = $('modal-match-end');
+    const card = $('modal-match-end-card');
+    modal.classList.remove('hidden');
+
+    const isJP = ps.settings.ruleset === 'jp';
+    const scoreUnit = isJP ? '點' : '分';
+    const stage = mr.storyStageId ? HKMJ.getStoryStage(mr.storyStageId) : null;
+    if (stage && mr.cleared) markStageCleared(stage.id);
+
+    const stageIdx = stage ? HKMJ.STORY_STAGES.findIndex((s) => s.id === stage.id) : -1;
+    const nextStage = stageIdx >= 0 && stageIdx < HKMJ.STORY_STAGES.length - 1 ? HKMJ.STORY_STAGES[stageIdx + 1] : null;
+
+    const rowsHtml = mr.standings
+      .map((r) => {
+        const ch = HKMJ.getCharacter(r.characterId);
+        const medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : '4';
+        return `
+          <tr style="${r.seat === 0 ? 'background:rgba(234,179,8,0.12);' : ''}">
+            <td style="font-size:17px; font-weight:900;">${medal} 第${r.rank}名</td>
+            <td>
+              <div style="display:flex; align-items:center; gap:9px;">
+                <img src="${ch.avatar}" alt="${escapeHtml(ch.name)}" style="width:36px; height:36px; border-radius:9px; border:1.5px solid ${ch.accent};" />
+                <div>
+                  <strong>${escapeHtml(r.name)}${r.seat === 0 ? ' (你)' : ''}</strong>
+                  ${ch.isBoss ? '<span class="plate-boss-tag" style="margin-left:5px;">BOSS</span>' : ''}
+                </div>
+              </div>
+            </td>
+            <td style="font-family:'Courier New',monospace; font-weight:900; color:var(--gold-bright); font-size:16px;">${r.score.toLocaleString()} ${scoreUnit}</td>
+          </tr>
+        `;
+      })
+      .join('');
+
+    card.innerHTML = `
+      <div class="result-header">
+        <div>
+          <h2 class="result-banner-title">${mr.cleared ? '🏆 東南半庄・討伐通關！' : '💀 東南半庄・挑戰未竟'}</h2>
+          <p style="font-size:14px; color:#e2e8f0; margin-top:5px;">${escapeHtml(mr.summaryText)}</p>
+        </div>
+        <span class="pill ${mr.cleared ? 'pill-jade' : 'pill-crimson'}">最終第 ${mr.playerRank} 名</span>
+      </div>
+      <table class="scores-table">
+        <thead><tr><th>名次</th><th>參賽角色</th><th>最終總分</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <button id="btn-match-to-story" class="btn">🗺️ 返回劇情章節</button>
+        <div style="display:flex; gap:10px;">
+          <button id="btn-match-retry" class="btn">↻ 再戰本章</button>
+          ${mr.cleared && nextStage ? `<button id="btn-match-next-stage" class="btn btn-gold">▶ 挑戰${escapeHtml(nextStage.chapter)}</button>` : ''}
+        </div>
+      </div>
+    `;
+
+    $('btn-match-to-story').onclick = () => {
+      modal.classList.add('hidden');
+      net.leaveRoom();
+      showScreen('story');
+    };
+    $('btn-match-retry').onclick = () => {
+      modal.classList.add('hidden');
+      if (stage) openStoryIntroModal(stage);
+    };
+    if ($('btn-match-next-stage') && nextStage) {
+      $('btn-match-next-stage').onclick = () => {
+        modal.classList.add('hidden');
+        ui.selectedStoryId = nextStage.id;
+        localStorage.setItem('hkmj_story_sel', nextStage.id);
+        openStoryIntroModal(nextStage);
+      };
+    }
   }
 
   function getConfiguredSettings() {
@@ -223,20 +478,22 @@
   function renderGuideContent() {
     const tab = ui.guideTab;
     if (tab === 'skills') {
-      const skillsHtml = HKMJ.CHARACTERS.map(
-        (c) => `
+      const renderItem = (c) => `
         <div class="guide-item" style="display:flex; gap:10px; align-items:center; border-color:${c.accent}55;">
-          <img src="${c.avatar}" alt="${c.name}" style="width:54px; height:54px; border-radius:11px; border:1.8px solid ${c.accent}; flex-shrink:0;" />
+          <img src="${c.avatar}" alt="${c.name}" style="width:54px; height:54px; border-radius:11px; border:1.8px solid ${c.accent}; flex-shrink:0; object-fit:cover;" />
           <div>
             <div class="guide-item-head" style="justify-content:flex-start;">
               <span>${c.name}</span>
-              <span class="pill ${c.skillType === 'active' ? 'pill-arcane' : 'pill-gold'}" style="font-size:10.5px;">《${c.skillName}》</span>
+              <span class="pill ${c.isBoss ? 'pill-crimson' : c.skillType === 'active' ? 'pill-arcane' : 'pill-gold'}" style="font-size:10.5px;">《${c.skillName}》</span>
             </div>
             <div class="guide-item-desc">${c.skillDesc}</div>
           </div>
-        </div>`
-      ).join('');
-      $('guide-content').innerHTML = `<div class="guide-list">${skillsHtml}</div>`;
+        </div>`;
+      $('guide-content').innerHTML = `
+        <div class="guide-list">${HKMJ.CHARACTERS.map(renderItem).join('')}</div>
+        <h3 style="margin-top:18px; color:#fdba74; font-size:15.5px;">⚔️ 劇情模式・三大強力魔王 Boss</h3>
+        <div class="guide-list">${HKMJ.BOSS_CHARACTERS.map(renderItem).join('')}</div>
+      `;
     } else if (tab === 'hk') {
       const hkHtml = HKMJ.FAN_GUIDE.map(
         (f) => `
@@ -510,18 +767,19 @@
       net.seats[player.seat].connected === false;
 
     const plateHtml = `
-      <div class="player-plate ${isTurn ? 'active-turn' : ''} ${player.riichi ? 'is-riichi' : ''}">
-        <img class="plate-avatar" src="${ch.avatar}" alt="${escapeHtml(ch.name)}" style="border-color:${ch.accent};" />
+      <div class="player-plate ${isTurn ? 'active-turn' : ''} ${player.riichi ? 'is-riichi' : ''} ${ch.isBoss ? 'is-boss' : ''}">
+        <img class="plate-avatar" src="${ch.avatar}" alt="${escapeHtml(ch.name)}" style="border-color:${ch.accent}; object-fit:cover;" />
         <div class="plate-info">
           <div class="plate-row">
             <span class="plate-wind">${windLabel}</span>
             <span class="plate-name">${escapeHtml(player.name)}</span>
+            ${ch.isBoss ? '<span class="plate-boss-tag">BOSS</span>' : ''}
             ${isDealer ? `<span class="plate-dealer">${isJP ? '親' : '莊'}</span>` : ''}
             ${player.riichi ? '<span class="plate-riichi-tag">立直</span>' : ''}
           </div>
           <div class="plate-row">
             <span class="plate-score">${player.score.toLocaleString()} ${scoreUnit}</span>
-            ${skillMiniText ? `<span class="plate-skill-mini">${escapeHtml(skillMiniText)}</span>` : ''}
+            ${skillMiniText ? `<span class="plate-skill-mini" title="${escapeHtml(ch.skillDesc)}">${escapeHtml(skillMiniText)}</span>` : ''}
             ${
               isOnlineDisconnected
                 ? `<button class="btn btn-sm btn-takeover" data-seat="${player.seat}" style="padding:1px 6px; font-size:10px;">AI代打</button>`
@@ -634,12 +892,17 @@
         ? `<span style="color:#fca5a5; font-size:11.5px;">供託 ${ps.riichiPot}</span>`
         : '';
 
+    const windBadge =
+      ps.settings.matchLength === 'hanchan'
+        ? `${HKMJ.WIND_LABELS[ps.roundWind]}${ps.dealerSeat + 1}局・半庄${honbaText}`
+        : `${roundWindName} 第${ps.roundNumber}局${honbaText}`;
+
     $('center-compass').innerHTML = `
       <div class="compass-dir compass-dir-bottom ${relTurn === 0 ? 'active' : ''}"></div>
       <div class="compass-dir compass-dir-right ${relTurn === 1 ? 'active' : ''}"></div>
       <div class="compass-dir compass-dir-top ${relTurn === 2 ? 'active' : ''}"></div>
       <div class="compass-dir compass-dir-left ${relTurn === 3 ? 'active' : ''}"></div>
-      <div class="compass-wind-badge">${roundWindName} 第${ps.roundNumber}局${honbaText}</div>
+      <div class="compass-wind-badge">${windBadge}</div>
       <div class="compass-wall">牌山餘 <span>${ps.wallRemaining}</span> 張 ${potHtml}</div>
       ${doraHtml}
       <div class="compass-turn-text">${escapeHtml(phaseNote)}</div>
@@ -671,7 +934,7 @@
       flowersEnabled: !isJP && ps.settings.flowers,
       doraIndicators: ps.doraIndicators || [],
       redFives: showRed,
-      globalWinBonusFan: ps.globalWinBonusFan || 0,
+      selfWinBonusFan: ph.selfWinBonusFan || 0,
       minFan: minReq,
       maxFan: ps.settings.maxFan
     };
@@ -709,11 +972,11 @@
           🔮 月詠玲・《雙星預視》摸牌二選一
         </div>
         <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
-          從牌池中任選 1 張入手，另一張將歸還牌山（本局剩餘 <strong style="color:#fef08a;">${charges}/${maxCharges}</strong> 次）
+          兩張牌已隨機洗位！任選 1 張入手，另一張歸還牌山（本局剩餘 <strong style="color:#fef08a;">${charges}/${maxCharges}</strong> 次）
         </div>
       </div>
       <div class="skill-pick-choices">${cardsHtml}</div>
-      <button id="btn-skip-pick2" class="btn btn-sm">不使用技能（直接摸第一張，不消耗次數）</button>
+      <button id="btn-skip-pick2" class="btn btn-sm">不使用技能（隨機摸取牌山首張，不消耗次數）</button>
     `;
     el.classList.remove('hidden');
 
@@ -1242,9 +1505,10 @@
       })
       .join('');
 
+    const nextBtnLabel = res.willEndHanchan ? '🏆 查看東南半庄最終結算' : '▶ 開始下一局';
     const nextBtnHtml =
       net.mode === 'offline' || net.isHost
-        ? `<button id="btn-next-round" class="btn btn-gold" style="padding:12px 28px; font-size:16px;">▶ 開始下一局</button>`
+        ? `<button id="btn-next-round" class="btn btn-gold" style="padding:12px 28px; font-size:16px;">${nextBtnLabel}</button>`
         : `<span class="pill pill-gold" style="padding:9px 18px;">⏳ 等待房主開始下一局...</span>`;
 
     card.innerHTML = `
@@ -1292,16 +1556,25 @@
     const showRed = isJP && ps.settings.redFives !== false;
     const unit = isJP ? '飜' : '翻';
 
-    $('hud-room-badge').textContent = net.mode === 'online' ? `房號 ${net.roomCode}` : '單機對戰';
+    const storyStage = ps.settings.storyStageId ? HKMJ.getStoryStage(ps.settings.storyStageId) : null;
+    $('hud-room-badge').textContent = storyStage
+      ? `📖 ${storyStage.chapter}・${storyStage.title}`
+      : net.mode === 'online'
+      ? `房號 ${net.roomCode}`
+      : '單機對戰';
     $('hud-ruleset-badge').textContent = isJP ? '🇯🇵 日本麻雀' : '🇭🇰 香港麻雀';
-    $('hud-mode-badge').textContent = ps.settings.mode === 'skill' ? '⚡ 技能模式' : '🀄 標準競技';
+    $('hud-mode-badge').textContent = storyStage
+      ? '⚔️ 劇情半庄'
+      : ps.settings.mode === 'skill'
+      ? '⚡ 技能模式'
+      : '🀄 標準競技';
     $('hud-rule-badge').textContent = isJP
       ? `1飜縛り${showRed ? '・赤寶牌' : ''}`
       : `${ps.settings.minFan}翻起糊・${ps.settings.maxFan}翻封頂${ps.settings.flowers ? '・含花' : '・無花'}`;
 
     const auraBadge = $('hud-aura-badge');
-    if (ps.globalWinBonusFan > 0) {
-      auraBadge.textContent = `✨ 聖詠光環：全場食糊 +${ps.globalWinBonusFan}${unit}`;
+    if (ph && ph.selfWinBonusFan > 0) {
+      auraBadge.textContent = `✨ 聖詠加冕：自己食糊 +${ph.selfWinBonusFan}${unit}`;
       auraBadge.classList.remove('hidden');
     } else {
       auraBadge.classList.add('hidden');
@@ -1353,10 +1626,14 @@
     renderSelfArea(ps, ph, mySeat);
     renderSkillDrawChoiceOverlay(ps, ph);
 
-    if (ps.phase === 'round_end' && ps.roundResult) {
+    if (ps.phase === 'match_end' && ps.matchResult) {
+      renderMatchEndModal(ps);
+    } else if (ps.phase === 'round_end' && ps.roundResult) {
+      $('modal-match-end').classList.add('hidden');
       renderResultModal(ps);
     } else {
       $('modal-result').classList.add('hidden');
+      $('modal-match-end').classList.add('hidden');
     }
   }
 
@@ -1445,10 +1722,24 @@
 
     // Main Menu Navigation
     $('nav-go-play').onclick = () => { HKMJ.audio.playSelect(); showScreen('play'); };
+    $('nav-go-story').onclick = () => { HKMJ.audio.playSelect(); showScreen('story'); };
     $('nav-go-mode').onclick = () => { HKMJ.audio.playSelect(); showScreen('mode'); };
     $('nav-go-characters').onclick = () => { HKMJ.audio.playSelect(); showScreen('characters'); };
     $('home-hero-card').onclick = () => { HKMJ.audio.playSelect(); showScreen('characters'); };
     $('nav-open-guide').onclick = () => { HKMJ.audio.playSelect(); $('modal-guide').classList.remove('hidden'); };
+
+    $('btn-story-ruleset').onclick = () => {
+      HKMJ.audio.playSelect();
+      ui.selectedRuleset = ui.selectedRuleset === 'jp' ? 'hk' : 'jp';
+      savePrefs();
+      renderStoryPage();
+    };
+    $('btn-story-unlock-all').onclick = () => {
+      HKMJ.audio.playSelect();
+      ui.storyUnlockAll = !ui.storyUnlockAll;
+      localStorage.setItem('hkmj_story_unlock_all', String(ui.storyUnlockAll));
+      renderStoryPage();
+    };
 
     $('btn-edit-name').onclick = () => {
       const next = prompt('請輸入你的玩家暱稱（最多 12 字）：', ui.playerName);

@@ -152,15 +152,10 @@
     const s0 = evalOption(choice.options[0]);
     const s1 = evalOption(choice.options[1]);
 
-    // If option 1 is strictly better, spend a charge to pick option 1!
-    if (s1 > s0 + 2) {
-      return { type: 'skill_pick_draw', index: 1, useSkill: true };
+    // Since display order is randomized, compare both options fairly!
+    if (Math.abs(s1 - s0) >= 6 || Math.max(s0, s1) >= 1000) {
+      return { type: 'skill_pick_draw', index: s1 > s0 ? 1 : 0, useSkill: true };
     }
-    // If option 0 wins immediately, take it without even needing to waste a charge!
-    if (s0 >= 1000) {
-      return { type: 'skill_pick_draw', index: 0, useSkill: false };
-    }
-    // Otherwise save charges early or pick option 0
     return { type: 'skill_pick_draw', index: 0, useSkill: false };
   };
 
