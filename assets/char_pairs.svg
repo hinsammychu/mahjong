@@ -1,173 +1,141 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="bg-pairs" cx="50%" cy="34%" r="74%">
+    <radialGradient id="bg-pairs" cx="50%" cy="32%" r="76%">
       <stop offset="0%" stop-color="#9f1239"/>
       <stop offset="52%" stop-color="#450a14"/>
       <stop offset="100%" stop-color="#120206"/>
     </radialGradient>
-    <radialGradient id="aura-pairs" cx="50%" cy="42%" r="54%">
-      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.65"/>
-      <stop offset="48%" stop-color="#dc2626" stop-opacity="0.24"/>
+    <radialGradient id="aura-pairs" cx="50%" cy="40%" r="54%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.58"/>
+      <stop offset="48%" stop-color="#dc2626" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#450a14" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="hair-pairs" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#311b24"/>
-      <stop offset="48%" stop-color="#140b12"/>
+      <stop offset="50%" stop-color="#140b12"/>
       <stop offset="100%" stop-color="#070306"/>
     </linearGradient>
-    <linearGradient id="hairHi-pairs" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="hHi-pairs" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#fb923c" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#fb923c" stop-opacity="0.72"/>
+      <stop offset="30%" stop-color="#fb923c" stop-opacity="0.65"/>
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="72%" stop-color="#fb923c" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#fb923c" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="skin-pairs" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fce2cc"/>
-      <stop offset="68%" stop-color="#e8b998"/>
-      <stop offset="100%" stop-color="#c28764"/>
+    <linearGradient id="skin-pairs" x1="0%" y1="0%" x2="15%" y2="100%">
+      <stop offset="0%" stop-color="#fce6d4"/>
+      <stop offset="72%" stop-color="#ecc1a2"/>
+      <stop offset="100%" stop-color="#c58d6b"/>
     </linearGradient>
-    <linearGradient id="sclera-pairs" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="scl-pairs" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#cbd5e1"/>
-      <stop offset="32%" stop-color="#ffffff"/>
+      <stop offset="34%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#f8fafc"/>
     </linearGradient>
-    <linearGradient id="iris-pairs" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="iri-pairs" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#450a0a"/>
       <stop offset="48%" stop-color="#ef4444"/>
       <stop offset="100%" stop-color="#fde047"/>
     </linearGradient>
-    <linearGradient id="outfit-pairs" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="out-pairs" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#dc2626"/>
       <stop offset="52%" stop-color="#7f1d1d"/>
       <stop offset="100%" stop-color="#24040a"/>
     </linearGradient>
-    <linearGradient id="gold-pairs" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="gld-pairs" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="52%" stop-color="#f59e0b"/>
       <stop offset="100%" stop-color="#92400e"/>
     </linearGradient>
     <filter id="gl-pairs" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feGaussianBlur stdDeviation="5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="soft-pairs" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
-    <clipPath id="frame-pairs"><rect width="512" height="512" rx="38"/></clipPath>
+    <filter id="sf-pairs" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+    <clipPath id="fr-pairs"><rect width="512" height="512" rx="34"/></clipPath>
   </defs>
 
-  <g clip-path="url(#frame-pairs)">
+  <g clip-path="url(#fr-pairs)">
     <rect width="512" height="512" fill="url(#bg-pairs)"/>
-    <!-- Volumetric Atmospheric Lighting -->
-    <circle cx="256" cy="212" r="220" fill="url(#aura-pairs)"/>
-    <ellipse cx="256" cy="500" rx="260" ry="120" fill="#dc2626" opacity="0.22" filter="url(#soft-pairs)"/>
-    <!-- Fantasy Magic Circle & Backdrop -->
-    
-          <path d="M256 264 C166 138 62 114 16 198 C82 204 120 250 132 320 C72 288 30 314 16 378 C98 368 170 364 256 330 Z" fill="#ef4444" opacity="0.28" filter="url(#gl-pairs)"/>
-          <path d="M256 264 C346 138 450 114 496 198 C430 204 392 250 380 320 C440 288 482 314 496 378 C414 368 342 364 256 330 Z" fill="#f97316" opacity="0.28" filter="url(#gl-pairs)"/>
-          <circle cx="256" cy="212" r="184" fill="none" stroke="#fbbf24" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="18 10"/>
+    <circle cx="256" cy="204" r="224" fill="url(#aura-pairs)"/>
+    <path d="M256 264 C166 138 62 114 16 198 C82 204 120 250 132 320 C72 288 30 314 16 378 C98 368 170 364 256 330 Z" fill="#ef4444" opacity="0.24" filter="url(#gl-pairs)"/><path d="M256 264 C346 138 450 114 496 198 C430 204 392 250 380 320 C440 288 482 314 496 378 C414 368 342 364 256 330 Z" fill="#f97316" opacity="0.24" filter="url(#gl-pairs)"/>
 
-    <!-- Flowing Back Hair -->
-    <path d="M142 184 C126 244 134 316 164 340 L348 340 C378 316 386 244 370 184 Z" fill="url(#hair-pairs)"/>
+    <!-- Back Hair Silhouette -->
+    <path d="M168 166 C154 220 164 282 192 300 L320 300 C348 282 358 220 344 166 Z" fill="url(#hair-pairs)"/>
 
-    <!-- Shoulders & Fantasy Attire -->
-    <path d="M58 512 C74 398 142 350 212 338 L300 338 C370 350 438 398 454 512 Z" fill="url(#outfit-pairs)"/>
-    
-          <path d="M180 342 L134 268 L206 314 Z" fill="#991b1b" stroke="url(#gold-pairs)" stroke-width="3"/>
-          <path d="M332 342 L378 268 L306 314 Z" fill="#991b1b" stroke="url(#gold-pairs)" stroke-width="3"/>
-          <path d="M206 340 L256 488 L306 340 Z" fill="#18181b"/>
-          <path d="M210 340 L170 396 L204 414 L190 438 L256 500 Z" fill="#b91c1c" stroke="url(#gold-pairs)" stroke-width="2.6"/>
-          <path d="M302 340 L342 396 L308 414 L322 438 L256 500 Z" fill="#b91c1c" stroke="url(#gold-pairs)" stroke-width="2.6"/>
-          <polygon points="256,378 274,402 256,426 238,402" fill="#ef4444" stroke="#fef08a" stroke-width="2.5" filter="url(#gl-pairs)"/>
+    <!-- Anime Shoulders & Ornate Costume -->
+    <path d="M66 512 C84 374 146 318 220 306 L292 306 C366 318 428 374 446 512 Z" fill="url(#out-pairs)" stroke="#211626" stroke-width="2.4"/>
+    <path d="M196 308 L156 248 L220 294 Z" fill="#991b1b" stroke="url(#gld-pairs)" stroke-width="2.6"/><path d="M316 308 L356 248 L292 294 Z" fill="#991b1b" stroke="url(#gld-pairs)" stroke-width="2.6"/><path d="M214 312 L256 462 L298 312 Z" fill="#18181b"/><path d="M218 312 L182 372 L212 390 L200 416 L256 480 Z" fill="#b91c1c" stroke="url(#gld-pairs)" stroke-width="2.4"/><path d="M294 312 L330 372 L300 390 L312 416 L256 480 Z" fill="#b91c1c" stroke="url(#gld-pairs)" stroke-width="2.4"/><polygon points="256,356 270,378 256,400 242,378" fill="#ef4444" stroke="#fef08a" stroke-width="2.2" filter="url(#gl-pairs)"/>
 
-    <!-- Neck & Cast Chin Shadow -->
-    <path d="M225 296 L223 360 Q256 376 289 360 L287 296 Z" fill="url(#skin-pairs)"/>
-    <path d="M226 306 Q256 338 286 306 L286 322 Q256 350 226 322 Z" fill="#c28764" opacity="0.58"/>
+    <!-- Slender Anime Neck & Clavicle Shadow -->
+    <path d="M234 256 L230 318 Q256 334 282 318 L278 256 Z" fill="url(#skin-pairs)" stroke="#211626" stroke-width="1.8"/>
+    <path d="M236 266 Q256 294 276 266 L276 282 Q256 306 236 282 Z" fill="#c58d6b" opacity="0.52"/>
 
     <!-- Ears -->
-    <path d="M174 226 C158 218 158 256 176 262 Z" fill="#e8b998"/>
-    <path d="M338 226 C354 218 354 256 336 262 Z" fill="#e8b998"/>
+    <path d="M198 198 C185 192 186 222 200 226 Z" fill="#ecc1a2" stroke="#211626" stroke-width="1.5"/>
+    <path d="M314 198 C327 192 326 222 312 226 Z" fill="#ecc1a2" stroke="#211626" stroke-width="1.5"/>
 
-    <!-- Anime Face & Soft Cheek Contours -->
-    <path d="M172 174 C172 114 340 114 340 174 C340 218 334 256 322 278 C306 306 278 326 256 330 C234 326 206 306 190 278 C178 256 172 218 172 174 Z" fill="url(#skin-pairs)"/>
-    <ellipse cx="204" cy="264" rx="22" ry="10" fill="#f472b6" opacity="0.24" filter="url(#soft-pairs)"/>
-    <ellipse cx="308" cy="264" rx="22" ry="10" fill="#f472b6" opacity="0.24" filter="url(#soft-pairs)"/>
-    <!-- Forehead Bangs Ambient Shadow -->
-    <path d="M176 176 Q256 196 336 176 L336 144 Q256 130 176 144 Z" fill="#c28764" opacity="0.26"/>
+    <!-- Anime Head Contour with Crisp Lineart -->
+    <path d="M196 154 C196 106 316 106 316 154 C316 192 311 224 298 244 C284 265 268 275 256 278 C244 275 228 265 214 244 C201 224 196 192 196 154 Z" fill="url(#skin-pairs)" stroke="#211626" stroke-width="2.1"/>
+    <!-- Soft Anime Cheek Blush -->
+    <ellipse cx="218" cy="224" rx="16" ry="7.5" fill="#fb7185" opacity="0.25" filter="url(#sf-pairs)"/>
+    <ellipse cx="294" cy="224" rx="16" ry="7.5" fill="#fb7185" opacity="0.25" filter="url(#sf-pairs)"/>
+    <!-- Bangs Cast Shadow on Forehead -->
+    <path d="M200 156 Q256 174 312 156 L312 132 Q256 122 200 132 Z" fill="#c58d6b" opacity="0.24"/>
 
-    <!-- Detailed Anime Eyes -->
     
-        <g id="eyes-pairs">
-          <!-- Eyebrows -->
-          <path d="M188 197 Q214 190 237 200" fill="none" stroke="#140b12" stroke-width="5" stroke-linecap="round"/>
-          <path d="M324 197 Q298 190 275 200" fill="none" stroke="#140b12" stroke-width="5" stroke-linecap="round"/>
+        <g>
+          <path d="M210 174 Q228 168 244 176" fill="none" stroke="#140b12" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M302 174 Q284 168 268 176" fill="none" stroke="#140b12" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M212 183 Q228 178 243 184" fill="none" stroke="#c58d6b" stroke-width="1.2" opacity="0.7"/>
+          <path d="M300 183 Q284 178 269 184" fill="none" stroke="#c58d6b" stroke-width="1.2" opacity="0.7"/>
           <!-- Left Eye -->
-          <path d="M192 221 Q214 208 237 221 Q216 234 192 221 Z" fill="url(#sclera-pairs)"/>
-          <clipPath id="ecL-pairs"><path d="M192 221 Q214 208 237 221 Q216 234 192 221 Z"/></clipPath>
-          <g clip-path="url(#ecL-pairs)">
-            <ellipse cx="216" cy="222" rx="11.5" ry="12.5" fill="url(#iris-pairs)"/>
-            <ellipse cx="216" cy="214" rx="13" ry="8" fill="#090717" opacity="0.52"/>
-            <circle cx="216" cy="222" r="5" fill="#070510"/>
-            <path d="M208 227 Q216 233 224 227" fill="none" stroke="#fde047" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
-            <circle cx="211.5" cy="217" r="3.4" fill="#ffffff"/>
-            <circle cx="222" cy="226" r="1.8" fill="#ffffff" opacity="0.85"/>
+          <path d="M212 194 Q228 184 245 194 Q229 203 212 194 Z" fill="url(#scl-pairs)"/>
+          <clipPath id="eL-pairs"><path d="M212 194 Q228 184 245 194 Q229 203 212 194 Z"/></clipPath>
+          <g clip-path="url(#eL-pairs)">
+            <ellipse cx="229" cy="195" rx="8.6" ry="9.4" fill="url(#iri-pairs)"/>
+            <ellipse cx="229" cy="189" rx="10" ry="6" fill="#090717" opacity="0.52"/>
+            <circle cx="229" cy="195" r="3.8" fill="#0a0612"/>
+            <path d="M223 199 Q229 204 235 199" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="225.5" cy="191.5" r="2.6" fill="#ffffff"/>
+            <circle cx="233.5" cy="198" r="1.3" fill="#ffffff"/>
           </g>
-          <path d="M187 220 Q213 204 239 221" fill="none" stroke="#111827" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M196 231 Q215 235 231 230" fill="none" stroke="#64493b" stroke-width="1.4" opacity="0.6"/>
+          <path d="M208 193 Q227 181 246 194" fill="none" stroke="#211626" stroke-width="4" stroke-linecap="round"/>
           <!-- Right Eye -->
-          <path d="M320 221 Q298 208 275 221 Q296 234 320 221 Z" fill="url(#sclera-pairs)"/>
-          <clipPath id="ecR-pairs"><path d="M320 221 Q298 208 275 221 Q296 234 320 221 Z"/></clipPath>
-          <g clip-path="url(#ecR-pairs)">
-            <ellipse cx="296" cy="222" rx="11.5" ry="12.5" fill="url(#iris-pairs)"/>
-            <ellipse cx="296" cy="214" rx="13" ry="8" fill="#090717" opacity="0.52"/>
-            <circle cx="296" cy="222" r="5" fill="#070510"/>
-            <path d="M288 227 Q296 233 304 227" fill="none" stroke="#fde047" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
-            <circle cx="291.5" cy="217" r="3.4" fill="#ffffff"/>
-            <circle cx="302" cy="226" r="1.8" fill="#ffffff" opacity="0.85"/>
+          <path d="M300 194 Q284 184 267 194 Q283 203 300 194 Z" fill="url(#scl-pairs)"/>
+          <clipPath id="eR-pairs"><path d="M300 194 Q284 184 267 194 Q283 203 300 194 Z"/></clipPath>
+          <g clip-path="url(#eR-pairs)">
+            <ellipse cx="283" cy="195" rx="8.6" ry="9.4" fill="url(#iri-pairs)"/>
+            <ellipse cx="283" cy="189" rx="10" ry="6" fill="#090717" opacity="0.52"/>
+            <circle cx="283" cy="195" r="3.8" fill="#0a0612"/>
+            <path d="M277 199 Q283 204 289 199" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="279.5" cy="191.5" r="2.6" fill="#ffffff"/>
+            <circle cx="287.5" cy="198" r="1.3" fill="#ffffff"/>
           </g>
-          <path d="M325 220 Q299 204 273 221" fill="none" stroke="#111827" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M316 231 Q297 235 281 230" fill="none" stroke="#64493b" stroke-width="1.4" opacity="0.6"/>
+          <path d="M304 193 Q285 181 266 194" fill="none" stroke="#211626" stroke-width="4" stroke-linecap="round"/>
         </g>
     
-          <path d="M256 238 L253 262 L259 264" fill="none" stroke="#c28764" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M232 288 Q258 296 284 281" fill="none" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M244 294 Q256 297 268 293" fill="none" stroke="#c28764" stroke-width="1.6" opacity="0.5"/>
-        
+          <path d="M256 205 L254 224 L258 226" fill="none" stroke="#c58d6b" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M240 246 Q257 252 274 241" fill="none" stroke="#6b3424" stroke-width="2.2" stroke-linecap="round"/>
     
 
-    <!-- Layered Front Bangs, Side Framing Locks & Glossy Hair Ribbon Highlight -->
+    <!-- Layered Anime Front Hair & Wisps -->
     
-    <path d="M150 230 C134 156 152 104 192 86 C214 68 254 58 296 76 C348 92 376 142 362 230 C350 184 334 152 308 140 L288 188 L272 136 L242 192 L226 142 L196 184 C178 168 164 192 150 230 Z" fill="url(#hair-pairs)"/>
-    <path d="M180 124 Q256 96 334 128" fill="none" stroke="url(#hairHi-pairs)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M176 204 C162 138 178 88 214 72 C236 58 272 54 306 72 C344 90 356 138 338 204 C330 166 314 140 294 130 L278 178 L266 128 L244 182 L232 134 L208 174 C194 160 184 178 176 204 Z" fill="url(#hair-pairs)" stroke="#211626" stroke-width="2"/>
+    <path d="M198 110 Q256 86 316 114" fill="none" stroke="url(#hHi-pairs)" stroke-width="7" stroke-linecap="round"/>
     
 
-    <!-- Floating Fantasy Prop / Emblem -->
-    
-          <g transform="translate(338, 314) rotate(-11)" filter="url(#gl-pairs)">
-            <rect width="56" height="78" rx="9" fill="#991b1b" stroke="#fde047" stroke-width="2.4"/>
-            <rect x="4" y="4" width="48" height="70" rx="5.5" fill="#fffdf7"/>
-            <text x="28" y="51" text-anchor="middle" font-family="serif" font-weight="900" font-size="31" fill="#dc2626">中</text>
-          </g>
-          <g transform="translate(388, 338) rotate(14)" filter="url(#gl-pairs)">
-            <rect width="56" height="78" rx="9" fill="#991b1b" stroke="#fde047" stroke-width="2.4"/>
-            <rect x="4" y="4" width="48" height="70" rx="5.5" fill="#fffdf7"/>
-            <text x="28" y="51" text-anchor="middle" font-family="serif" font-weight="900" font-size="31" fill="#dc2626">中</text>
-          </g>
+    <g transform="translate(342, 326) rotate(-11)" filter="url(#gl-pairs)"><rect width="52" height="72" rx="8" fill="#991b1b" stroke="#fde047" stroke-width="2.2"/><rect x="4" y="4" width="44" height="64" rx="5" fill="#fffdf7"/><text x="26" y="47" text-anchor="middle" font-family="serif" font-weight="900" font-size="28" fill="#dc2626">中</text></g><g transform="translate(388, 346) rotate(13)" filter="url(#gl-pairs)"><rect width="52" height="72" rx="8" fill="#991b1b" stroke="#fde047" stroke-width="2.2"/><rect x="4" y="4" width="44" height="64" rx="5" fill="#fffdf7"/><text x="26" y="47" text-anchor="middle" font-family="serif" font-weight="900" font-size="28" fill="#dc2626">中</text></g>
+    <circle cx="74" cy="96" r="4.2" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
+    <circle cx="438" cy="108" r="4" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
+    <circle cx="92" cy="342" r="3.5" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
+    <circle cx="424" cy="308" r="3.5" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
+    <circle cx="144" cy="62" r="2.8" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
+    <circle cx="376" cy="66" r="3" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
+    <circle cx="60" cy="212" r="2.8" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
+    <circle cx="452" cy="204" r="3.2" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
 
-    <!-- Ambient Stardust -->
-    <circle cx="68" cy="92" r="5" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
-    <circle cx="442" cy="108" r="4.5" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
-    <circle cx="96" cy="336" r="4" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
-    <circle cx="424" cy="304" r="3.8" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
-    <circle cx="138" cy="62" r="3" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
-    <circle cx="384" cy="68" r="3.2" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
-    <circle cx="56" cy="212" r="3" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
-    <circle cx="456" cy="206" r="3.5" fill="#fef08a" opacity="0.82" filter="url(#gl-pairs)"/>
-
-    <!-- Vignette Rim & Ornate Fantasy Card Frame -->
-    <rect width="512" height="512" rx="38" fill="none" stroke="url(#gold-pairs)" stroke-width="5" opacity="0.82"/>
-    <rect x="12" y="12" width="488" height="488" rx="30" fill="none" stroke="#fef08a" stroke-width="1.4" opacity="0.38"/>
-    <path d="M24 62 L24 24 L62 24 M450 24 L488 24 L488 62 M24 450 L24 488 L62 488 M450 488 L488 488 L488 450" fill="none" stroke="#fef08a" stroke-width="3.6" stroke-linecap="round"/>
+    <!-- Subtle Luxury Vignette Frame -->
+    <rect width="512" height="512" rx="34" fill="none" stroke="url(#gld-pairs)" stroke-width="4" opacity="0.72"/>
   </g>
 </svg>

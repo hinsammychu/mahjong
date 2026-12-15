@@ -1,194 +1,159 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="bg-jade" cx="50%" cy="34%" r="74%">
+    <radialGradient id="bg-jade" cx="50%" cy="32%" r="76%">
       <stop offset="0%" stop-color="#157c60"/>
       <stop offset="52%" stop-color="#073b2f"/>
       <stop offset="100%" stop-color="#02120f"/>
     </radialGradient>
-    <radialGradient id="aura-jade" cx="50%" cy="42%" r="54%">
-      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.65"/>
-      <stop offset="48%" stop-color="#10b981" stop-opacity="0.24"/>
+    <radialGradient id="aura-jade" cx="50%" cy="40%" r="54%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.58"/>
+      <stop offset="48%" stop-color="#10b981" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#073b2f" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="hair-jade" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#244943"/>
-      <stop offset="48%" stop-color="#0e2324"/>
+      <stop offset="50%" stop-color="#0e2324"/>
       <stop offset="100%" stop-color="#040d10"/>
     </linearGradient>
-    <linearGradient id="hairHi-jade" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="hHi-jade" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#6ee7b7" stop-opacity="0.72"/>
+      <stop offset="30%" stop-color="#6ee7b7" stop-opacity="0.65"/>
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="72%" stop-color="#6ee7b7" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#6ee7b7" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="skin-jade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fff4eb"/>
-      <stop offset="68%" stop-color="#fbdac4"/>
-      <stop offset="100%" stop-color="#d9a384"/>
+    <linearGradient id="skin-jade" x1="0%" y1="0%" x2="15%" y2="100%">
+      <stop offset="0%" stop-color="#fff6ef"/>
+      <stop offset="72%" stop-color="#fbe0cc"/>
+      <stop offset="100%" stop-color="#d9a587"/>
     </linearGradient>
-    <linearGradient id="sclera-jade" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="scl-jade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#cbd5e1"/>
-      <stop offset="32%" stop-color="#ffffff"/>
+      <stop offset="34%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#f8fafc"/>
     </linearGradient>
-    <linearGradient id="iris-jade" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="iri-jade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#022c22"/>
       <stop offset="48%" stop-color="#10b981"/>
       <stop offset="100%" stop-color="#a7f3d0"/>
     </linearGradient>
-    <linearGradient id="outfit-jade" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="out-jade" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#34d399"/>
       <stop offset="52%" stop-color="#059669"/>
       <stop offset="100%" stop-color="#033a2c"/>
     </linearGradient>
-    <linearGradient id="gold-jade" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="gld-jade" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="52%" stop-color="#eab308"/>
       <stop offset="100%" stop-color="#92400e"/>
     </linearGradient>
     <filter id="gl-jade" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feGaussianBlur stdDeviation="5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="soft-jade" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
-    <clipPath id="frame-jade"><rect width="512" height="512" rx="38"/></clipPath>
+    <filter id="sf-jade" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+    <clipPath id="fr-jade"><rect width="512" height="512" rx="34"/></clipPath>
   </defs>
 
-  <g clip-path="url(#frame-jade)">
+  <g clip-path="url(#fr-jade)">
     <rect width="512" height="512" fill="url(#bg-jade)"/>
-    <!-- Volumetric Atmospheric Lighting -->
-    <circle cx="256" cy="212" r="220" fill="url(#aura-jade)"/>
-    <ellipse cx="256" cy="500" rx="260" ry="120" fill="#10b981" opacity="0.22" filter="url(#soft-jade)"/>
-    <!-- Fantasy Magic Circle & Backdrop -->
-    
-          <g stroke="#6ee7b7" fill="none" opacity="0.28">
-            <circle cx="256" cy="216" r="192" stroke-width="2"/>
-            <circle cx="256" cy="216" r="168" stroke-width="1.4" stroke-dasharray="8 9"/>
-            <polygon points="256,30 412,306 100,306" stroke-width="1.4"/>
-            <polygon points="256,402 412,126 100,126" stroke-width="1.4"/>
-          </g>
-          <path d="M24 356 C96 244 176 322 246 248 C320 166 392 248 486 128" fill="none" stroke="#34d399" stroke-width="22" stroke-linecap="round" opacity="0.18" filter="url(#gl-jade)"/>
+    <circle cx="256" cy="204" r="224" fill="url(#aura-jade)"/>
+    <g stroke="#6ee7b7" fill="none" opacity="0.28"><circle cx="256" cy="204" r="190" stroke-width="1.8"/><circle cx="256" cy="204" r="164" stroke-dasharray="8 9"/></g><path d="M24 356 C96 244 176 322 246 248 C320 166 392 248 486 128" fill="none" stroke="#34d399" stroke-width="20" opacity="0.16" filter="url(#gl-jade)"/>
 
-    <!-- Flowing Back Hair -->
+    <!-- Back Hair Silhouette -->
     
-    <path d="M126 178 C84 260 66 376 92 512 L420 512 C446 376 428 260 386 178 C362 96 150 96 126 178 Z" fill="url(#hair-jade)"/>
-    <path d="M104 282 C74 348 70 432 88 512 L134 512 C122 430 124 352 142 290 Z" fill="url(#hair-jade)" opacity="0.85"/>
-    <path d="M408 282 C438 348 442 432 424 512 L378 512 C390 430 388 352 370 290 Z" fill="url(#hair-jade)" opacity="0.85"/><circle cx="256" cy="96" r="44" fill="url(#hair-jade)"/>
+    <path d="M164 152 C110 240 88 368 106 512 L406 512 C424 368 402 240 348 152 C328 76 184 76 164 152 Z" fill="url(#hair-jade)" stroke="#211626" stroke-width="2.2"/>
+    <path d="M126 260 C84 328 72 424 94 512 L152 512 C142 428 148 342 170 278 Z" fill="url(#hair-jade)" opacity="0.9"/>
+    <path d="M386 260 C428 328 440 424 418 512 L360 512 C370 428 364 342 342 278 Z" fill="url(#hair-jade)" opacity="0.9"/><circle cx="256" cy="78" r="34" fill="url(#hair-jade)" stroke="#211626" stroke-width="2"/>
 
-    <!-- Shoulders & Fantasy Attire -->
-    <path d="M58 512 C74 398 142 350 212 338 L300 338 C370 350 438 398 454 512 Z" fill="url(#outfit-jade)"/>
-    
-          <path d="M142 368 C178 344 208 338 224 346 C198 376 164 396 122 408 Z" fill="url(#gold-jade)" opacity="0.85"/>
-          <path d="M370 368 C334 344 304 338 288 346 C314 376 348 396 390 408 Z" fill="url(#gold-jade)" opacity="0.85"/>
-          <path d="M210 332 L216 382 Q256 404 296 382 L302 332 Q256 352 210 332 Z" fill="#064e3b" stroke="url(#gold-jade)" stroke-width="3.5"/>
-          <path d="M256 398 C302 398 340 422 360 474 L370 512" fill="none" stroke="url(#gold-jade)" stroke-width="4.2"/>
-          <polygon points="256,410 274,436 256,462 238,436" fill="#34d399" stroke="#fef9c3" stroke-width="2.5" filter="url(#gl-jade)"/>
+    <!-- Anime Shoulders & Ornate Costume -->
+    <path d="M84 512 C102 382 156 324 224 310 L288 310 C356 324 410 382 428 512 Z" fill="url(#out-jade)" stroke="#211626" stroke-width="2.4"/>
+    <path d="M222 308 L228 352 Q256 372 284 352 L290 308 Q256 326 222 308 Z" fill="#064e3b" stroke="url(#gld-jade)" stroke-width="3"/><path d="M164 334 Q256 398 348 334" fill="none" stroke="url(#gld-jade)" stroke-width="3.6"/><polygon points="256,374 270,396 256,418 242,396" fill="#34d399" stroke="#fef9c3" stroke-width="2" filter="url(#gl-jade)"/>
 
-    <!-- Neck & Cast Chin Shadow -->
-    <path d="M231 300 L229 360 Q256 376 283 360 L281 300 Z" fill="url(#skin-jade)"/>
-    <path d="M226 306 Q256 338 286 306 L286 322 Q256 350 226 322 Z" fill="#d9a384" opacity="0.58"/>
+    <!-- Slender Anime Neck & Clavicle Shadow -->
+    <path d="M239 258 L236 316 Q256 332 276 316 L273 258 Z" fill="url(#skin-jade)" stroke="#211626" stroke-width="1.8"/>
+    <path d="M236 266 Q256 294 276 266 L276 282 Q256 306 236 282 Z" fill="#d9a587" opacity="0.52"/>
 
     <!-- Ears -->
-    <path d="M174 226 C158 218 158 256 176 262 Z" fill="#fbdac4"/>
-    <path d="M338 226 C354 218 354 256 336 262 Z" fill="#fbdac4"/>
+    <path d="M198 198 C185 192 186 222 200 226 Z" fill="#fbe0cc" stroke="#211626" stroke-width="1.5"/>
+    <path d="M314 198 C327 192 326 222 312 226 Z" fill="#fbe0cc" stroke="#211626" stroke-width="1.5"/>
 
-    <!-- Anime Face & Soft Cheek Contours -->
-    <path d="M176 176 C176 116 336 116 336 176 C336 224 328 262 312 288 C295 314 274 326 256 329 C238 326 217 314 200 288 C184 262 176 224 176 176 Z" fill="url(#skin-jade)"/>
-    <ellipse cx="204" cy="264" rx="22" ry="10" fill="#f472b6" opacity="0.24" filter="url(#soft-jade)"/>
-    <ellipse cx="308" cy="264" rx="22" ry="10" fill="#f472b6" opacity="0.24" filter="url(#soft-jade)"/>
-    <!-- Forehead Bangs Ambient Shadow -->
-    <path d="M176 176 Q256 196 336 176 L336 144 Q256 130 176 144 Z" fill="#d9a384" opacity="0.26"/>
+    <!-- Anime Head Contour with Crisp Lineart -->
+    <path d="M200 156 C200 108 312 108 312 156 C312 196 304 226 292 246 C279 266 266 274 256 276 C246 274 233 266 220 246 C208 226 200 196 200 156 Z" fill="url(#skin-jade)" stroke="#211626" stroke-width="2.1"/>
+    <!-- Soft Anime Cheek Blush -->
+    <ellipse cx="218" cy="224" rx="16" ry="7.5" fill="#fb7185" opacity="0.25" filter="url(#sf-jade)"/>
+    <ellipse cx="294" cy="224" rx="16" ry="7.5" fill="#fb7185" opacity="0.25" filter="url(#sf-jade)"/>
+    <!-- Bangs Cast Shadow on Forehead -->
+    <path d="M200 156 Q256 174 312 156 L312 132 Q256 122 200 132 Z" fill="#d9a587" opacity="0.24"/>
 
-    <!-- Detailed Anime Eyes -->
     
-        <g id="eyes-jade">
-          <!-- Delicate Arched Eyebrows -->
-          <path d="M192 197 Q215 188 237 195" fill="none" stroke="#0e2324" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
-          <path d="M320 197 Q297 188 275 195" fill="none" stroke="#0e2324" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
-          <!-- Eyelid Creases -->
-          <path d="M195 206 Q216 198 235 207" fill="none" stroke="#d9a384" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
-          <path d="M317 206 Q296 198 277 207" fill="none" stroke="#d9a384" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
-          <!-- Left Eye -->
-          <path d="M193 223 Q215 204 238 222 Q217 241 193 223 Z" fill="url(#sclera-jade)"/>
-          <clipPath id="ecL-jade"><path d="M193 223 Q215 204 238 222 Q217 241 193 223 Z"/></clipPath>
-          <g clip-path="url(#ecL-jade)">
-            <ellipse cx="217" cy="225" rx="13.5" ry="15.5" fill="url(#iris-jade)"/>
-            <ellipse cx="217" cy="215" rx="15" ry="10" fill="#0b0718" opacity="0.54"/>
-            <ellipse cx="217" cy="225" rx="6.2" ry="7.2" fill="#090514"/>
-            <path d="M206 232 Q217 241 228 232" fill="none" stroke="#a7f3d0" stroke-width="4" stroke-linecap="round" opacity="0.92"/>
-            <circle cx="211" cy="218" r="4.4" fill="#ffffff"/>
-            <circle cx="224" cy="229" r="2.2" fill="#ffffff" opacity="0.9"/>
-            <circle cx="217" cy="234" r="1.6" fill="#fef9c3" opacity="0.9"/>
+        <g>
+          <!-- Delicate Anime Eyebrows & Double Eyelids -->
+          <path d="M211 174 Q228 167 244 173" fill="none" stroke="#0e2324" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
+          <path d="M301 174 Q284 167 268 173" fill="none" stroke="#0e2324" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
+          <path d="M214 181 Q228 175 242 182" fill="none" stroke="#d9a587" stroke-width="1.3" opacity="0.75"/>
+          <path d="M298 181 Q284 175 270 182" fill="none" stroke="#d9a587" stroke-width="1.3" opacity="0.75"/>
+          <!-- Left Bishoujo Eye -->
+          <path d="M212 195 Q228 181 245 194 Q230 209 212 195 Z" fill="url(#scl-jade)"/>
+          <clipPath id="eL-jade"><path d="M212 195 Q228 181 245 194 Q230 209 212 195 Z"/></clipPath>
+          <g clip-path="url(#eL-jade)">
+            <ellipse cx="229.5" cy="196.5" rx="10.2" ry="11.8" fill="url(#iri-jade)"/>
+            <ellipse cx="229.5" cy="189" rx="11.5" ry="7.4" fill="#0d081c" opacity="0.56"/>
+            <ellipse cx="229.5" cy="196.5" rx="4.6" ry="5.6" fill="#0c071a"/>
+            <path d="M221 202 Q229.5 209 238 202" fill="none" stroke="#a7f3d0" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+            <circle cx="224.8" cy="191.5" r="3.4" fill="#ffffff"/>
+            <circle cx="234.5" cy="200" r="1.7" fill="#ffffff"/>
+            <circle cx="229.5" cy="204" r="1.4" fill="#fef9c3"/>
           </g>
-          <!-- Winged Upper Eyelash Left -->
-          <path d="M185 219 Q214 200 240 222 Q215 209 189 224 Z" fill="#111827"/>
-          <path d="M186 218 L178 211" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M199 237 Q217 241 232 236" fill="none" stroke="#5b3a3a" stroke-width="1.5" opacity="0.6"/>
-          <!-- Right Eye -->
-          <path d="M319 223 Q297 204 274 222 Q295 241 319 223 Z" fill="url(#sclera-jade)"/>
-          <clipPath id="ecR-jade"><path d="M319 223 Q297 204 274 222 Q295 241 319 223 Z"/></clipPath>
-          <g clip-path="url(#ecR-jade)">
-            <ellipse cx="295" cy="225" rx="13.5" ry="15.5" fill="url(#iris-jade)"/>
-            <ellipse cx="295" cy="215" rx="15" ry="10" fill="#0b0718" opacity="0.54"/>
-            <ellipse cx="295" cy="225" rx="6.2" ry="7.2" fill="#090514"/>
-            <path d="M284 232 Q295 241 306 232" fill="none" stroke="#a7f3d0" stroke-width="4" stroke-linecap="round" opacity="0.92"/>
-            <circle cx="289" cy="218" r="4.4" fill="#ffffff"/>
-            <circle cx="302" cy="229" r="2.2" fill="#ffffff" opacity="0.9"/>
-            <circle cx="295" cy="234" r="1.6" fill="#fef9c3" opacity="0.9"/>
+          <path d="M206 192 Q227 177 246 194 Q228 184 209 196 Z" fill="#211626"/>
+          <path d="M207 191 L201 186" stroke="#211626" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M218 206 Q230 209 241 205" fill="none" stroke="#211626" stroke-width="1.2" opacity="0.55"/>
+          <!-- Right Bishoujo Eye -->
+          <path d="M300 195 Q284 181 267 194 Q282 209 300 195 Z" fill="url(#scl-jade)"/>
+          <clipPath id="eR-jade"><path d="M300 195 Q284 181 267 194 Q282 209 300 195 Z"/></clipPath>
+          <g clip-path="url(#eR-jade)">
+            <ellipse cx="282.5" cy="196.5" rx="10.2" ry="11.8" fill="url(#iri-jade)"/>
+            <ellipse cx="282.5" cy="189" rx="11.5" ry="7.4" fill="#0d081c" opacity="0.56"/>
+            <ellipse cx="282.5" cy="196.5" rx="4.6" ry="5.6" fill="#0c071a"/>
+            <path d="M274 202 Q282.5 209 291 202" fill="none" stroke="#a7f3d0" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+            <circle cx="277.8" cy="191.5" r="3.4" fill="#ffffff"/>
+            <circle cx="287.5" cy="200" r="1.7" fill="#ffffff"/>
+            <circle cx="282.5" cy="204" r="1.4" fill="#fef9c3"/>
           </g>
-          <!-- Winged Upper Eyelash Right -->
-          <path d="M327 219 Q298 200 272 222 Q297 209 323 224 Z" fill="#111827"/>
-          <path d="M326 218 L334 211" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M313 237 Q295 241 280 236" fill="none" stroke="#5b3a3a" stroke-width="1.5" opacity="0.6"/>
+          <path d="M306 192 Q285 177 266 194 Q284 184 303 196 Z" fill="#211626"/>
+          <path d="M305 191 L311 186" stroke="#211626" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M294 206 Q282 209 271 205" fill="none" stroke="#211626" stroke-width="1.2" opacity="0.55"/>
         </g>
     
-          <path d="M254 252 Q256 258 259 255" fill="none" stroke="#d9a384" stroke-width="2" stroke-linecap="round"/>
-          <ellipse cx="256" cy="256" rx="2.5" ry="1.4" fill="#ffffff" opacity="0.45"/>
-          <path d="M239 286 Q256 296 273 285" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M245 289 Q256 295 267 289" fill="#e11d48" opacity="0.34"/>
-          <ellipse cx="256" cy="291" rx="5.5" ry="1.6" fill="#ffffff" opacity="0.55"/>
-        
+          <path d="M255 218 L257 222" fill="none" stroke="#d9a587" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M244 244 Q256 251 268 244" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+          <path d="M249 246 Q256 250 263 246" fill="#e11d48" opacity="0.28"/>
     
 
-    <!-- Layered Front Bangs, Side Framing Locks & Glossy Hair Ribbon Highlight -->
+    <!-- Layered Anime Front Hair & Wisps -->
     
-    <path d="M150 226 C140 126 190 80 256 80 C322 80 372 126 362 226 C352 174 334 146 308 138 C298 164 288 184 274 196 C276 168 272 146 258 136 C248 164 236 186 222 198 C224 170 218 150 206 142 C182 154 164 180 150 226 Z" fill="url(#hair-jade)"/>
-    <!-- Sweeping Side Framing Locks -->
-    <path d="M154 184 C132 252 138 332 168 398 C158 332 162 262 178 202 Z" fill="url(#hair-jade)"/>
-    <path d="M358 184 C380 252 374 332 344 398 C354 332 350 262 334 202 Z" fill="url(#hair-jade)"/>
-    <!-- Anime Glossy Halo Highlight -->
-    <path d="M174 142 Q256 110 338 142" fill="none" stroke="url(#hairHi-jade)" stroke-width="11" stroke-linecap="round"/>
-    <path d="M196 156 Q256 134 316 156" fill="none" stroke="url(#hairHi-jade)" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
-    
-          <path d="M196 104 Q256 62 316 104 Q256 84 196 104 Z" fill="url(#gold-jade)" filter="url(#gl-jade)"/>
-          <polygon points="256,52 269,86 256,100 243,86" fill="#34d399" stroke="#fef9c3" stroke-width="2.5"/>
-          <line x1="142" y1="122" x2="372" y2="86" stroke="url(#gold-jade)" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="375" cy="86" r="14" fill="#10b981" stroke="#fef9c3" stroke-width="2.6" filter="url(#gl-jade)"/>
+    <path d="M174 202 C164 108 204 68 256 68 C308 68 348 108 338 202 C330 158 314 132 294 126 C288 152 278 176 266 188 C270 158 266 136 256 126 C248 154 238 178 226 190 C228 160 224 138 214 130 C194 142 182 168 174 202 Z" fill="url(#hair-jade)" stroke="#211626" stroke-width="2"/>
+    <!-- Translucent Anime Bang Tips Over Forehead -->
+    <path d="M236 144 C234 166 238 184 246 196 C248 178 248 160 246 144 Z" fill="url(#hair-jade)" opacity="0.62"/>
+    <path d="M268 144 C272 164 270 182 264 195 C262 178 262 160 264 144 Z" fill="url(#hair-jade)" opacity="0.62"/>
+    <!-- Long Flowing Side Framing Locks -->
+    <path d="M178 164 C156 238 160 326 184 402 C178 332 184 256 200 188 Z" fill="url(#hair-jade)" stroke="#211626" stroke-width="1.8"/>
+    <path d="M334 164 C356 238 352 326 328 402 C334 332 328 256 312 188 Z" fill="url(#hair-jade)" stroke="#211626" stroke-width="1.8"/>
+    <!-- Glossy Anime Hair Highlight Arc -->
+    <path d="M192 124 Q256 96 320 124" fill="none" stroke="url(#hHi-jade)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M210 86 Q256 54 302 86 Q256 70 210 86 Z" fill="url(#gld-jade)" filter="url(#gl-jade)"/><line x1="176" y1="98" x2="344" y2="70" stroke="url(#gld-jade)" stroke-width="4.2" stroke-linecap="round"/><circle cx="346" cy="70" r="11" fill="#10b981" stroke="#fef9c3" stroke-width="2" filter="url(#gl-jade)"/>
 
-    <!-- Floating Fantasy Prop / Emblem -->
-    
-          <g transform="translate(362, 326) rotate(13)" filter="url(#gl-jade)">
-            <rect width="62" height="86" rx="10" fill="#059669" stroke="#fef9c3" stroke-width="2.5"/>
-            <rect x="5" y="5" width="52" height="76" rx="6" fill="#fffdf7"/>
-            <text x="31" y="56" text-anchor="middle" font-family="serif" font-weight="900" font-size="34" fill="#047857">發</text>
-          </g>
+    <g transform="translate(364, 336) rotate(12)" filter="url(#gl-jade)"><rect width="58" height="80" rx="9" fill="#059669" stroke="#fef9c3" stroke-width="2.2"/><rect x="4" y="4" width="50" height="72" rx="5.5" fill="#fffdf7"/><text x="29" y="52" text-anchor="middle" font-family="serif" font-weight="900" font-size="31" fill="#047857">發</text></g>
+    <circle cx="74" cy="96" r="4.2" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
+    <circle cx="438" cy="108" r="4" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
+    <circle cx="92" cy="342" r="3.5" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
+    <circle cx="424" cy="308" r="3.5" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
+    <circle cx="144" cy="62" r="2.8" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
+    <circle cx="376" cy="66" r="3" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
+    <circle cx="60" cy="212" r="2.8" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
+    <circle cx="452" cy="204" r="3.2" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
 
-    <!-- Ambient Stardust -->
-    <circle cx="68" cy="92" r="5" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
-    <circle cx="442" cy="108" r="4.5" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
-    <circle cx="96" cy="336" r="4" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
-    <circle cx="424" cy="304" r="3.8" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
-    <circle cx="138" cy="62" r="3" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
-    <circle cx="384" cy="68" r="3.2" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
-    <circle cx="56" cy="212" r="3" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
-    <circle cx="456" cy="206" r="3.5" fill="#fef9c3" opacity="0.82" filter="url(#gl-jade)"/>
-
-    <!-- Vignette Rim & Ornate Fantasy Card Frame -->
-    <rect width="512" height="512" rx="38" fill="none" stroke="url(#gold-jade)" stroke-width="5" opacity="0.82"/>
-    <rect x="12" y="12" width="488" height="488" rx="30" fill="none" stroke="#fef9c3" stroke-width="1.4" opacity="0.38"/>
-    <path d="M24 62 L24 24 L62 24 M450 24 L488 24 L488 62 M24 450 L24 488 L62 488 M450 488 L488 488 L488 450" fill="none" stroke="#fef9c3" stroke-width="3.6" stroke-linecap="round"/>
+    <!-- Subtle Luxury Vignette Frame -->
+    <rect width="512" height="512" rx="34" fill="none" stroke="url(#gld-jade)" stroke-width="4" opacity="0.72"/>
   </g>
 </svg>

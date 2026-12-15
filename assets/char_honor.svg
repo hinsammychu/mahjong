@@ -1,179 +1,144 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="bg-honor" cx="50%" cy="34%" r="74%">
+    <radialGradient id="bg-honor" cx="50%" cy="32%" r="76%">
       <stop offset="0%" stop-color="#5b21b6"/>
       <stop offset="52%" stop-color="#1e1b4b"/>
       <stop offset="100%" stop-color="#070518"/>
     </radialGradient>
-    <radialGradient id="aura-honor" cx="50%" cy="42%" r="54%">
-      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.65"/>
-      <stop offset="48%" stop-color="#7c3aed" stop-opacity="0.24"/>
+    <radialGradient id="aura-honor" cx="50%" cy="40%" r="54%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.58"/>
+      <stop offset="48%" stop-color="#7c3aed" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="hair-honor" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="48%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
       <stop offset="100%" stop-color="#64748b"/>
     </linearGradient>
-    <linearGradient id="hairHi-honor" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="hHi-honor" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#fef08a" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#fef08a" stop-opacity="0.72"/>
+      <stop offset="30%" stop-color="#fef08a" stop-opacity="0.65"/>
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="72%" stop-color="#fef08a" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#fef08a" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="skin-honor" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f8d9c4"/>
-      <stop offset="68%" stop-color="#e3b393"/>
-      <stop offset="100%" stop-color="#bc8666"/>
+    <linearGradient id="skin-honor" x1="0%" y1="0%" x2="15%" y2="100%">
+      <stop offset="0%" stop-color="#f8decc"/>
+      <stop offset="72%" stop-color="#e5b89a"/>
+      <stop offset="100%" stop-color="#bf8b6b"/>
     </linearGradient>
-    <linearGradient id="sclera-honor" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="scl-honor" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#cbd5e1"/>
-      <stop offset="32%" stop-color="#ffffff"/>
+      <stop offset="34%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#f8fafc"/>
     </linearGradient>
-    <linearGradient id="iris-honor" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="iri-honor" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#312e81"/>
       <stop offset="48%" stop-color="#7c3aed"/>
       <stop offset="100%" stop-color="#fef08a"/>
     </linearGradient>
-    <linearGradient id="outfit-honor" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="out-honor" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#4338ca"/>
       <stop offset="52%" stop-color="#1e1b4b"/>
       <stop offset="100%" stop-color="#0a0822"/>
     </linearGradient>
-    <linearGradient id="gold-honor" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="gld-honor" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="52%" stop-color="#eab308"/>
       <stop offset="100%" stop-color="#92400e"/>
     </linearGradient>
     <filter id="gl-honor" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feGaussianBlur stdDeviation="5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="soft-honor" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
-    <clipPath id="frame-honor"><rect width="512" height="512" rx="38"/></clipPath>
+    <filter id="sf-honor" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+    <clipPath id="fr-honor"><rect width="512" height="512" rx="34"/></clipPath>
   </defs>
 
-  <g clip-path="url(#frame-honor)">
+  <g clip-path="url(#fr-honor)">
     <rect width="512" height="512" fill="url(#bg-honor)"/>
-    <!-- Volumetric Atmospheric Lighting -->
-    <circle cx="256" cy="212" r="220" fill="url(#aura-honor)"/>
-    <ellipse cx="256" cy="500" rx="260" ry="120" fill="#7c3aed" opacity="0.22" filter="url(#soft-honor)"/>
-    <!-- Fantasy Magic Circle & Backdrop -->
-    
-          <g stroke="#fde047" fill="none" opacity="0.34" filter="url(#gl-honor)">
-            <circle cx="256" cy="212" r="188" stroke-width="2.2"/>
-            <circle cx="256" cy="212" r="154" stroke-width="1.4" stroke-dasharray="12 8"/>
-            <polygon points="256,28 386,86 440,212 386,338 256,396 126,338 72,212 126,86" stroke-width="1.6"/>
-          </g>
+    <circle cx="256" cy="204" r="224" fill="url(#aura-honor)"/>
+    <g stroke="#fde047" fill="none" opacity="0.32" filter="url(#gl-honor)"><circle cx="256" cy="204" r="186" stroke-width="2"/><polygon points="256,22 384,80 436,204 384,328 256,386 128,328 76,204 128,80" stroke-width="1.5"/></g>
 
-    <!-- Flowing Back Hair -->
+    <!-- Back Hair Silhouette -->
     
-    <path d="M126 178 C84 260 66 376 92 512 L420 512 C446 376 428 260 386 178 C362 96 150 96 126 178 Z" fill="url(#hair-honor)"/>
-    <path d="M104 282 C74 348 70 432 88 512 L134 512 C122 430 124 352 142 290 Z" fill="url(#hair-honor)" opacity="0.85"/>
-    <path d="M408 282 C438 348 442 432 424 512 L378 512 C390 430 388 352 370 290 Z" fill="url(#hair-honor)" opacity="0.85"/>
+    <path d="M164 152 C110 240 88 368 106 512 L406 512 C424 368 402 240 348 152 C328 76 184 76 164 152 Z" fill="url(#hair-honor)" stroke="#211626" stroke-width="2.2"/>
+    <path d="M126 260 C84 328 72 424 94 512 L152 512 C142 428 148 342 170 278 Z" fill="url(#hair-honor)" opacity="0.9"/>
+    <path d="M386 260 C428 328 440 424 418 512 L360 512 C370 428 364 342 342 278 Z" fill="url(#hair-honor)" opacity="0.9"/>
 
-    <!-- Shoulders & Fantasy Attire -->
-    <path d="M58 512 C74 398 142 350 212 338 L300 338 C370 350 438 398 454 512 Z" fill="url(#outfit-honor)"/>
-    
-          <path d="M108 384 Q256 452 404 384 L418 428 Q256 502 94 428 Z" fill="#312e81" stroke="url(#gold-honor)" stroke-width="3"/>
-          <path d="M206 332 L206 382 Q256 402 306 382 L306 332 Q256 350 206 332 Z" fill="#1e1b4b" stroke="url(#gold-honor)" stroke-width="3.5"/>
-          <line x1="256" y1="394" x2="256" y2="512" stroke="url(#gold-honor)" stroke-width="3.5"/>
-          <g stroke="url(#gold-honor)" stroke-width="4" stroke-linecap="round">
-            <line x1="230" y1="420" x2="282" y2="420"/><line x1="230" y1="454" x2="282" y2="454"/><line x1="230" y1="488" x2="282" y2="488"/>
-          </g>
+    <!-- Anime Shoulders & Ornate Costume -->
+    <path d="M66 512 C84 374 146 318 220 306 L292 306 C366 318 428 374 446 512 Z" fill="url(#out-honor)" stroke="#211626" stroke-width="2.4"/>
+    <path d="M128 358 Q256 426 384 358 L398 402 Q256 474 114 402 Z" fill="#312e81" stroke="url(#gld-honor)" stroke-width="2.8"/><path d="M218 308 L218 352 Q256 370 294 352 L294 308 Q256 324 218 308 Z" fill="#1e1b4b" stroke="url(#gld-honor)" stroke-width="3"/><line x1="256" y1="364" x2="256" y2="512" stroke="url(#gld-honor)" stroke-width="3"/>
 
-    <!-- Neck & Cast Chin Shadow -->
-    <path d="M225 296 L223 360 Q256 376 289 360 L287 296 Z" fill="url(#skin-honor)"/>
-    <path d="M226 306 Q256 338 286 306 L286 322 Q256 350 226 322 Z" fill="#bc8666" opacity="0.58"/>
+    <!-- Slender Anime Neck & Clavicle Shadow -->
+    <path d="M234 256 L230 318 Q256 334 282 318 L278 256 Z" fill="url(#skin-honor)" stroke="#211626" stroke-width="1.8"/>
+    <path d="M236 266 Q256 294 276 266 L276 282 Q256 306 236 282 Z" fill="#bf8b6b" opacity="0.52"/>
 
     <!-- Ears -->
-    <path d="M174 226 C158 218 158 256 176 262 Z" fill="#e3b393"/>
-    <path d="M338 226 C354 218 354 256 336 262 Z" fill="#e3b393"/>
+    <path d="M198 198 C185 192 186 222 200 226 Z" fill="#e5b89a" stroke="#211626" stroke-width="1.5"/>
+    <path d="M314 198 C327 192 326 222 312 226 Z" fill="#e5b89a" stroke="#211626" stroke-width="1.5"/>
 
-    <!-- Anime Face & Soft Cheek Contours -->
-    <path d="M172 174 C172 114 340 114 340 174 C340 218 334 256 322 278 C306 306 278 326 256 330 C234 326 206 306 190 278 C178 256 172 218 172 174 Z" fill="url(#skin-honor)"/>
-    <ellipse cx="204" cy="264" rx="22" ry="10" fill="#f472b6" opacity="0.24" filter="url(#soft-honor)"/>
-    <ellipse cx="308" cy="264" rx="22" ry="10" fill="#f472b6" opacity="0.24" filter="url(#soft-honor)"/>
-    <!-- Forehead Bangs Ambient Shadow -->
-    <path d="M176 176 Q256 196 336 176 L336 144 Q256 130 176 144 Z" fill="#bc8666" opacity="0.26"/>
+    <!-- Anime Head Contour with Crisp Lineart -->
+    <path d="M196 154 C196 106 316 106 316 154 C316 192 311 224 298 244 C284 265 268 275 256 278 C244 275 228 265 214 244 C201 224 196 192 196 154 Z" fill="url(#skin-honor)" stroke="#211626" stroke-width="2.1"/>
+    <!-- Soft Anime Cheek Blush -->
+    <ellipse cx="218" cy="224" rx="16" ry="7.5" fill="#fb7185" opacity="0.25" filter="url(#sf-honor)"/>
+    <ellipse cx="294" cy="224" rx="16" ry="7.5" fill="#fb7185" opacity="0.25" filter="url(#sf-honor)"/>
+    <!-- Bangs Cast Shadow on Forehead -->
+    <path d="M200 156 Q256 174 312 156 L312 132 Q256 122 200 132 Z" fill="#bf8b6b" opacity="0.24"/>
 
-    <!-- Detailed Anime Eyes -->
     
-        <g id="eyes-honor">
-          <!-- Eyebrows -->
-          <path d="M188 197 Q214 190 237 200" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
-          <path d="M324 197 Q298 190 275 200" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+        <g>
+          <path d="M210 174 Q228 168 244 176" fill="none" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M302 174 Q284 168 268 176" fill="none" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M212 183 Q228 178 243 184" fill="none" stroke="#bf8b6b" stroke-width="1.2" opacity="0.7"/>
+          <path d="M300 183 Q284 178 269 184" fill="none" stroke="#bf8b6b" stroke-width="1.2" opacity="0.7"/>
           <!-- Left Eye -->
-          <path d="M192 221 Q214 208 237 221 Q216 234 192 221 Z" fill="url(#sclera-honor)"/>
-          <clipPath id="ecL-honor"><path d="M192 221 Q214 208 237 221 Q216 234 192 221 Z"/></clipPath>
-          <g clip-path="url(#ecL-honor)">
-            <ellipse cx="216" cy="222" rx="11.5" ry="12.5" fill="url(#iris-honor)"/>
-            <ellipse cx="216" cy="214" rx="13" ry="8" fill="#090717" opacity="0.52"/>
-            <circle cx="216" cy="222" r="5" fill="#070510"/>
-            <path d="M208 227 Q216 233 224 227" fill="none" stroke="#fef08a" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
-            <circle cx="211.5" cy="217" r="3.4" fill="#ffffff"/>
-            <circle cx="222" cy="226" r="1.8" fill="#ffffff" opacity="0.85"/>
+          <path d="M212 194 Q228 184 245 194 Q229 203 212 194 Z" fill="url(#scl-honor)"/>
+          <clipPath id="eL-honor"><path d="M212 194 Q228 184 245 194 Q229 203 212 194 Z"/></clipPath>
+          <g clip-path="url(#eL-honor)">
+            <ellipse cx="229" cy="195" rx="8.6" ry="9.4" fill="url(#iri-honor)"/>
+            <ellipse cx="229" cy="189" rx="10" ry="6" fill="#090717" opacity="0.52"/>
+            <circle cx="229" cy="195" r="3.8" fill="#0a0612"/>
+            <path d="M223 199 Q229 204 235 199" fill="none" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="225.5" cy="191.5" r="2.6" fill="#ffffff"/>
+            <circle cx="233.5" cy="198" r="1.3" fill="#ffffff"/>
           </g>
-          <path d="M187 220 Q213 204 239 221" fill="none" stroke="#111827" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M196 231 Q215 235 231 230" fill="none" stroke="#64493b" stroke-width="1.4" opacity="0.6"/>
+          <path d="M208 193 Q227 181 246 194" fill="none" stroke="#211626" stroke-width="4" stroke-linecap="round"/>
           <!-- Right Eye -->
-          <path d="M320 221 Q298 208 275 221 Q296 234 320 221 Z" fill="url(#sclera-honor)"/>
-          <clipPath id="ecR-honor"><path d="M320 221 Q298 208 275 221 Q296 234 320 221 Z"/></clipPath>
-          <g clip-path="url(#ecR-honor)">
-            <ellipse cx="296" cy="222" rx="11.5" ry="12.5" fill="url(#iris-honor)"/>
-            <ellipse cx="296" cy="214" rx="13" ry="8" fill="#090717" opacity="0.52"/>
-            <circle cx="296" cy="222" r="5" fill="#070510"/>
-            <path d="M288 227 Q296 233 304 227" fill="none" stroke="#fef08a" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
-            <circle cx="291.5" cy="217" r="3.4" fill="#ffffff"/>
-            <circle cx="302" cy="226" r="1.8" fill="#ffffff" opacity="0.85"/>
+          <path d="M300 194 Q284 184 267 194 Q283 203 300 194 Z" fill="url(#scl-honor)"/>
+          <clipPath id="eR-honor"><path d="M300 194 Q284 184 267 194 Q283 203 300 194 Z"/></clipPath>
+          <g clip-path="url(#eR-honor)">
+            <ellipse cx="283" cy="195" rx="8.6" ry="9.4" fill="url(#iri-honor)"/>
+            <ellipse cx="283" cy="189" rx="10" ry="6" fill="#090717" opacity="0.52"/>
+            <circle cx="283" cy="195" r="3.8" fill="#0a0612"/>
+            <path d="M277 199 Q283 204 289 199" fill="none" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="279.5" cy="191.5" r="2.6" fill="#ffffff"/>
+            <circle cx="287.5" cy="198" r="1.3" fill="#ffffff"/>
           </g>
-          <path d="M325 220 Q299 204 273 221" fill="none" stroke="#111827" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M316 231 Q297 235 281 230" fill="none" stroke="#64493b" stroke-width="1.4" opacity="0.6"/>
+          <path d="M304 193 Q285 181 266 194" fill="none" stroke="#211626" stroke-width="4" stroke-linecap="round"/>
         </g>
     
-          <path d="M255 242 L252 262 Q256 265 260 262" fill="none" stroke="#bc8666" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M220 282 Q256 266 292 282 Q256 277 220 282 Z" fill="#e2e8f0"/>
-          <path d="M224 298 Q256 346 288 298 Q256 318 224 298 Z" fill="#cbd5e1"/>
-          <path d="M238 289 Q256 294 274 289" fill="none" stroke="#854d38" stroke-width="2.4" stroke-linecap="round"/>
-        
-    
-          <circle cx="216" cy="222" r="24" fill="#c4b5fd" fill-opacity="0.16" stroke="url(#gold-honor)" stroke-width="3"/>
-          <circle cx="296" cy="222" r="24" fill="#c4b5fd" fill-opacity="0.16" stroke="url(#gold-honor)" stroke-width="3"/>
-          <path d="M240 222 Q256 214 272 222" fill="none" stroke="url(#gold-honor)" stroke-width="2.8"/>
+          <path d="M256 206 L254 224 Q256 226 259 224" fill="none" stroke="#bf8b6b" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M230 241 Q256 229 282 241 Q256 237 230 241 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>
+          <path d="M236 254 Q256 290 276 254 Q256 268 236 254 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.9"/>
+          <path d="M244 246 Q256 250 268 246" fill="none" stroke="#854d38" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="229" cy="195" r="19" fill="#c4b5fd" fill-opacity="0.14" stroke="url(#gld-honor)" stroke-width="2.4"/><circle cx="283" cy="195" r="19" fill="#c4b5fd" fill-opacity="0.14" stroke="url(#gld-honor)" stroke-width="2.4"/><path d="M248 195 Q256 190 264 195" fill="none" stroke="url(#gld-honor)" stroke-width="2.2"/>
 
-    <!-- Layered Front Bangs, Side Framing Locks & Glossy Hair Ribbon Highlight -->
-    
-          <path d="M152 224 C146 128 192 84 256 84 C320 84 366 128 360 224 C346 176 322 146 256 144 C190 146 166 176 152 224 Z" fill="url(#hair-honor)"/>
-          <path d="M174 138 Q256 110 338 138" fill="none" stroke="url(#hairHi-honor)" stroke-width="9" stroke-linecap="round"/>
-    
-          <path d="M208 92 L232 54 L256 72 L280 54 L304 92 Z" fill="url(#gold-honor)" filter="url(#gl-honor)"/>
-          <circle cx="256" cy="76" r="9" fill="#a78bfa" stroke="#fef9c3" stroke-width="2.2"/>
+    <!-- Layered Anime Front Hair & Wisps -->
+    <path d="M178 198 C170 112 208 72 256 72 C304 72 342 112 334 198 C322 156 302 132 256 130 C210 132 190 156 178 198 Z" fill="url(#hair-honor)" stroke="#475569" stroke-width="1.8"/><path d="M196 120 Q256 96 316 120" fill="none" stroke="url(#hHi-honor)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M218 82 L236 52 L256 66 L276 52 L294 82 Z" fill="url(#gld-honor)" filter="url(#gl-honor)"/><circle cx="256" cy="68" r="7.5" fill="#a78bfa" stroke="#fef9c3" stroke-width="2"/>
 
-    <!-- Floating Fantasy Prop / Emblem -->
-    
-          <g transform="translate(362, 322) rotate(12)" filter="url(#gl-honor)">
-            <rect width="62" height="86" rx="10" fill="#4c1d95" stroke="#fef9c3" stroke-width="2.5"/>
-            <rect x="5" y="5" width="52" height="76" rx="6" fill="#fffdf7"/>
-            <text x="31" y="56" text-anchor="middle" font-family="serif" font-weight="900" font-size="34" fill="#1e1b4b">東</text>
-          </g>
+    <g transform="translate(364, 332) rotate(11)" filter="url(#gl-honor)"><rect width="58" height="80" rx="9" fill="#4c1d95" stroke="#fef9c3" stroke-width="2.2"/><rect x="4" y="4" width="50" height="72" rx="5.5" fill="#fffdf7"/><text x="29" y="52" text-anchor="middle" font-family="serif" font-weight="900" font-size="31" fill="#1e1b4b">東</text></g>
+    <circle cx="74" cy="96" r="4.2" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
+    <circle cx="438" cy="108" r="4" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
+    <circle cx="92" cy="342" r="3.5" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
+    <circle cx="424" cy="308" r="3.5" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
+    <circle cx="144" cy="62" r="2.8" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
+    <circle cx="376" cy="66" r="3" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
+    <circle cx="60" cy="212" r="2.8" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
+    <circle cx="452" cy="204" r="3.2" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
 
-    <!-- Ambient Stardust -->
-    <circle cx="68" cy="92" r="5" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
-    <circle cx="442" cy="108" r="4.5" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
-    <circle cx="96" cy="336" r="4" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
-    <circle cx="424" cy="304" r="3.8" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
-    <circle cx="138" cy="62" r="3" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
-    <circle cx="384" cy="68" r="3.2" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
-    <circle cx="56" cy="212" r="3" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
-    <circle cx="456" cy="206" r="3.5" fill="#fef9c3" opacity="0.82" filter="url(#gl-honor)"/>
-
-    <!-- Vignette Rim & Ornate Fantasy Card Frame -->
-    <rect width="512" height="512" rx="38" fill="none" stroke="url(#gold-honor)" stroke-width="5" opacity="0.82"/>
-    <rect x="12" y="12" width="488" height="488" rx="30" fill="none" stroke="#fef9c3" stroke-width="1.4" opacity="0.38"/>
-    <path d="M24 62 L24 24 L62 24 M450 24 L488 24 L488 62 M24 450 L24 488 L62 488 M450 488 L488 488 L488 450" fill="none" stroke="#fef9c3" stroke-width="3.6" stroke-linecap="round"/>
+    <!-- Subtle Luxury Vignette Frame -->
+    <rect width="512" height="512" rx="34" fill="none" stroke="url(#gld-honor)" stroke-width="4" opacity="0.72"/>
   </g>
 </svg>
